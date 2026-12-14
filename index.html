@@ -1,0 +1,1808 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Way of Peace Charity (WPC) — ASBL | Uvira, Sud-Kivu, RDC</title>
+  <meta name="description" content="The Way of Peace Charity (WPC), Association Sans But Lucratif basée à Uvira (Sud-Kivu, RDC). Agroécologie, Eau-Hygiène-Assainissement (WASH) & Logistique, Protection et Soutien Psychosocial." />
+  <meta name="theme-color" content="#0f3d2e" />
+
+  <!-- Open Graph / Métadonnées institutionnelles -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="fr_CD" />
+  <meta property="og:title" content="The Way of Peace Charity (WPC) — Uvira, Sud-Kivu, RDC" />
+  <meta property="og:description" content="De la résilience à la paix : agroécologie, accès à l'eau potable (WASH), logistique humanitaire et soutien psychosocial au Sud-Kivu." />
+
+  <!-- Typographie éditoriale & interface moderne -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: {
+              950: '#082219',
+              900: '#0f3d2e',
+              800: '#14532d',
+              700: '#166534',
+              600: '#16a34a',
+              100: '#dcfce7',
+              50: '#f0fdf4'
+            },
+            gold: {
+              700: '#b45309',
+              600: '#d97706',
+              500: '#f59e0b',
+              100: '#fef3c7',
+              50: '#fffbeb'
+            },
+            alabaster: '#f8faf9',
+            ink: '#111c18'
+          },
+          fontFamily: {
+            sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['"Playfair Display"', 'Georgia', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --color-forest-950: #082219;
+      --color-forest-900: #0f3d2e;
+      --color-forest-800: #14532d;
+      --color-emerald-600: #16a34a;
+      --color-gold-600: #d97706;
+      --color-gold-500: #f59e0b;
+      --color-alabaster: #f8faf9;
+    }
+
+    body {
+      background-color: var(--color-alabaster);
+      color: #111c18;
+      font-family: "Inter", system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    h1, h2, .font-editorial {
+      font-family: "Playfair Display", Georgia, serif;
+    }
+
+    /* Révélation progressive fluide via IntersectionObserver */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Motif géométrique subtil sur le bandeau héro */
+    .hero-grid-pattern {
+      background-image:
+        radial-gradient(rgba(245, 158, 11, 0.16) 1.25px, transparent 1.25px),
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 28px 28px, 56px 56px, 56px 56px;
+    }
+
+    /* Barre de progression de lecture en haut de page */
+    #scroll-progress {
+      transform-origin: 0 50%;
+      transform: scaleX(0);
+      transition: transform 0.1s linear;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      html {
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-forest-900 selection:text-white">
+
+  <!-- Lien d'évitement accessibilité -->
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-forest-900 focus:text-white focus:px-4 focus:py-2.5 focus:rounded-xl focus:font-semibold">
+    Aller au contenu principal
+  </a>
+
+  <!-- ==================== BANDEAU D'ALERTE HUMANITAIRE EN TEMPS RÉEL ==================== -->
+  <aside id="urgent-alert-banner" aria-label="Alerte humanitaire prioritaire" class="bg-red-800 text-white border-b border-red-900 transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs sm:text-sm">
+      <div class="flex items-start sm:items-center gap-2.5 min-w-0">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-white text-red-800 shrink-0 mt-0.5 sm:mt-0">
+          <span class="w-2 h-2 rounded-full bg-red-600 animate-ping"></span>
+          <span id="banner-level">Alerte Terrain</span>
+        </span>
+        <p id="banner-message" class="font-medium truncate">
+          Chargement du bulletin humanitaire d'Uvira et de la plaine de la Ruzizi...
+        </p>
+      </div>
+      <div class="flex items-center gap-4 shrink-0 self-end sm:self-center">
+        <a href="#journal-terrain" class="font-bold underline underline-offset-4 hover:text-gold-100 whitespace-nowrap">
+          Consulter le bulletin &rarr;
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ==================== EN-TÊTE INSTITUTIONNEL STICKY ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-xs">
+    <div id="scroll-progress" class="h-0.5 bg-gradient-to-r from-forest-600 via-gold-500 to-gold-600 w-full"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20 gap-4">
+        <!-- Identité officielle WPC -->
+        <a href="#accueil" class="flex items-center gap-3.5 min-w-0 group">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-forest-950 via-forest-900 to-forest-800 text-gold-500 border border-gold-500/30 flex items-center justify-center shadow-md shrink-0 group-hover:scale-105 transition-transform">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 21V9" />
+              <path d="M12 14c-3.8 0-6.5-2.5-6.5-6 3.8 0 6.5 2.5 6.5 6z" />
+              <path d="M12 11.5c3.8 0 6.5-2.5 6.5-6-3.8 0-6.5 2.5-6.5 6z" />
+              <path d="M6.5 21h11" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <span class="block font-editorial font-bold text-base sm:text-lg text-forest-900 truncate">
+              The Way of Peace Charity
+            </span>
+            <span class="block text-xs font-semibold text-slate-500 tracking-wide truncate">
+              WPC • ASBL — Uvira, Sud-Kivu, RDC
+            </span>
+          </div>
+        </a>
+
+        <!-- Navigation Desktop -->
+        <nav class="hidden lg:flex items-center gap-1" aria-label="Navigation principale">
+          <a href="#contexte-vision" class="px-3 py-2 rounded-xl text-sm font-medium text-slate-700 hover:text-forest-900 hover:bg-forest-50 transition-colors">Contexte &amp; Vision</a>
+          <a href="#poles-action" class="px-3 py-2 rounded-xl text-sm font-medium text-slate-700 hover:text-forest-900 hover:bg-forest-50 transition-colors">Pôles &amp; WASH</a>
+          <a href="#journal-terrain" class="px-3 py-2 rounded-xl text-sm font-medium text-slate-700 hover:text-forest-900 hover:bg-forest-50 transition-colors flex items-center gap-1.5">
+            <span>Journal &amp; Alertes</span>
+            <span id="header-live-badge" class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-forest-100 text-forest-900">0</span>
+          </a>
+          <a href="#gouvernance" class="px-3 py-2 rounded-xl text-sm font-medium text-slate-700 hover:text-forest-900 hover:bg-forest-50 transition-colors">Gouvernance</a>
+          <a href="#partenariat" class="px-3 py-2 rounded-xl text-sm font-medium text-slate-700 hover:text-forest-900 hover:bg-forest-50 transition-colors">Partenariat</a>
+        </nav>
+
+        <!-- Bouton Espace Coordination + Menu Mobile -->
+        <div class="flex items-center gap-2.5">
+          <button
+            type="button"
+            data-action="open-admin"
+            class="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-forest-900 hover:bg-forest-800 text-white shadow-sm transition-all cursor-pointer"
+          >
+            <svg class="w-4 h-4 text-gold-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+            <span class="hidden sm:inline">Espace Coordination</span>
+            <span class="sm:hidden">Publier</span>
+          </button>
+
+          <button
+            type="button"
+            id="mobile-menu-toggle"
+            aria-expanded="false"
+            aria-controls="mobile-nav-drawer"
+            aria-label="Ouvrir le menu"
+            class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-xl border border-slate-200 bg-white text-forest-900 hover:bg-slate-50 cursor-pointer"
+          >
+            <svg id="icon-menu-open" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+            <svg id="icon-menu-close" class="w-6 h-6 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tiroir Navigation Mobile -->
+    <div id="mobile-nav-drawer" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 pt-3 pb-6 shadow-xl">
+      <nav class="flex flex-col space-y-1.5" aria-label="Navigation mobile">
+        <a href="#contexte-vision" class="mobile-link px-4 py-3 rounded-xl font-medium text-ink hover:bg-forest-50">Contexte, Vision &amp; Mission</a>
+        <a href="#poles-action" class="mobile-link px-4 py-3 rounded-xl font-medium text-ink hover:bg-forest-50">Pôles Opérationnels &amp; WASH</a>
+        <a href="#journal-terrain" class="mobile-link px-4 py-3 rounded-xl font-medium text-ink hover:bg-forest-50">Activités Quotidiennes &amp; Alertes</a>
+        <a href="#gouvernance" class="mobile-link px-4 py-3 rounded-xl font-medium text-ink hover:bg-forest-50">Valeurs &amp; Gouvernance</a>
+        <a href="#partenariat" class="mobile-link px-4 py-3 rounded-xl font-medium text-ink hover:bg-forest-50">Partenariat &amp; Contact</a>
+        <div class="pt-2">
+          <button type="button" data-action="open-admin" class="w-full py-3 px-4 rounded-xl bg-gold-600 text-white font-bold text-sm text-center cursor-pointer">
+            Publier une activité ou alerte terrain
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <!-- ==================== 1. SECTION HÉRO INSTITUTIONNELLE ==================== -->
+    <section id="accueil" class="relative bg-gradient-to-br from-forest-950 via-forest-900 to-forest-800 text-white overflow-hidden">
+      <div class="absolute inset-0 hero-grid-pattern pointer-events-none"></div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28 relative">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Colonne principale -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-gold-100 text-xs sm:text-sm font-semibold">
+              <span class="w-2 h-2 rounded-full bg-gold-500"></span>
+              <span>Association Sans But Lucratif (ASBL) • Fondée le 11 janvier 2026 à Uvira</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl lg:text-[3.35rem] font-bold leading-[1.12] tracking-tight text-white">
+              De la résilience à la paix : dignité, eau potable et autonomie au Sud-Kivu.
+            </h1>
+
+            <p class="text-base sm:text-lg text-emerald-100/90 leading-relaxed max-w-2xl border-l-4 border-gold-500 pl-4 sm:pl-5">
+              Créée à Uvira par des jeunes déplacés et survivants des conflits armés, <strong>The Way of Peace Charity (WPC)</strong> transforme les traumatismes de guerre en levier de relèvement durable par l'agroécologie communautaire, l'ingénierie <strong>Eau, Hygiène &amp; Assainissement (WASH)</strong>, la logistique humanitaire et la protection psychosociale.
+            </p>
+
+            <div class="flex flex-wrap gap-3.5 pt-2">
+              <a href="#poles-action" class="px-6 py-3.5 rounded-2xl bg-gold-600 hover:bg-gold-500 text-white font-bold text-sm sm:text-base shadow-lg transition-all">
+                Explorer nos pôles opérationnels
+              </a>
+              <a href="#journal-terrain" class="px-6 py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold text-sm sm:text-base transition-all">
+                Suivre le journal terrain
+              </a>
+            </div>
+          </div>
+
+          <!-- Carte d'indicateurs clés (Statuts WPC) -->
+          <div class="lg:col-span-5">
+            <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-5">
+              <div class="flex items-center justify-between border-b border-white/15 pb-3.5">
+                <span class="text-xs font-bold uppercase tracking-widest text-gold-100">Données Humanitaires • Sud-Kivu</span>
+                <span class="text-xs px-2.5 py-1 rounded-full bg-forest-950/80 text-emerald-200 font-semibold">Uvira, RDC</span>
+              </div>
+
+              <div class="grid gap-4">
+                <div class="bg-forest-950/75 border border-white/10 rounded-2xl p-4 sm:p-5">
+                  <div class="font-editorial text-3xl sm:text-4xl font-bold text-gold-500">
+                    <span class="counter" data-target="1.42" data-decimals="2" data-prefix="+" data-suffix=" M">+1,42 M</span>
+                  </div>
+                  <p class="text-sm text-emerald-100/85 mt-1">
+                    Personnes déplacées internes recensées au Sud-Kivu (zones d'Uvira, Fizi, Walungu et Kalehe).
+                  </p>
+                </div>
+
+                <div class="bg-forest-950/75 border border-white/10 rounded-2xl p-4 sm:p-5">
+                  <div class="font-editorial text-3xl sm:text-4xl font-bold text-gold-500">
+                    <span class="counter" data-target="1800" data-decimals="0" data-prefix="+" data-suffix=" enfants">+1 800 enfants</span>
+                  </div>
+                  <p class="text-sm text-emerald-100/85 mt-1">
+                    En situation de malnutrition aiguë sévère dans la plaine de la Ruzizi, privés d'eau salubre et d'accès préscolaire.
+                  </p>
+                </div>
+
+                <div class="bg-forest-950/75 border border-white/10 rounded-2xl p-4 sm:p-5">
+                  <div class="font-editorial text-2xl sm:text-3xl font-bold text-white">
+                    Réponse Intégrée Multisectorielle
+                  </div>
+                  <p class="text-sm text-emerald-100/85 mt-1">
+                    Agroécologie • WASH &amp; Logistique • Protection, Enfance &amp; MHPSS/SEL.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. CONTEXTE HUMANITAIRE, VISION & MISSION ==================== -->
+    <section id="contexte-vision" class="py-16 sm:py-24 bg-alabaster border-b border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-12 reveal">
+          <span class="inline-block px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-forest-100 text-forest-900">
+            Fondements Statutaires • Acte du 11 Janvier 2026
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-bold text-forest-900 mt-3">
+            Restaurer la dignité humaine et briser le cycle de la dépendance
+          </h2>
+          <p class="text-slate-600 text-base sm:text-lg mt-3 leading-relaxed">
+            Face aux crises sécuritaires persistantes dans l'Est de la République Démocratique du Congo, WPC déploie une réponse communautaire enracinée dans les réalités d'Uvira et des Grands Lacs.
+          </p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+          <!-- Préambule statutaire -->
+          <article class="lg:col-span-7 bg-white rounded-3xl border border-slate-200/80 p-6 sm:p-9 shadow-xs reveal space-y-5">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-gold-100 text-gold-700 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
+              </div>
+              <h3 class="text-xl sm:text-2xl font-bold text-ink">
+                Préambule : Urgence humanitaire à Uvira et dans la plaine de la Ruzizi
+              </h3>
+            </div>
+
+            <p class="text-slate-600 leading-relaxed">
+              Depuis plus de deux décennies, les dynamiques conflictuelles opposant groupes armés locaux, milices transfrontalières et acteurs politico-économiques bouleversent les structures sociales et économiques du Sud-Kivu. Par sa position géostratégique et frontalière, le territoire d'<strong>Uvira</strong>, tout comme <strong>Fizi, Walungu, Kalehe</strong> et la <strong>plaine de la Ruzizi</strong>, subit des déplacements massifs à répétition.
+            </p>
+
+            <p class="text-slate-600 leading-relaxed">
+              Contraintes de vivre dans des familles d'accueil déjà vulnérables ou sur des sites spontanés dépourvus d'infrastructures, les familles déplacées font face à la malnutrition aiguë sévère des enfants, à la rupture de l'éducation préscolaire et des activités de stimulation cognitive, à la pénurie d'eau potable et d'assainissement exposant au choléra, ainsi qu'aux violences basées sur le genre.
+            </p>
+
+            <div class="p-5 rounded-2xl bg-forest-50 border-l-4 border-forest-800 text-forest-950 text-sm sm:text-base font-medium leading-relaxed">
+              <strong>Article I &amp; II des Statuts :</strong> Fondée le <strong>11 janvier 2026 à Uvira</strong> (Province du Sud-Kivu, RD Congo) par des jeunes déplacés et survivants des conflits armés, <strong>The Way of Peace Charity (WPC)</strong> est une Association Sans But Lucratif (ASBL) constituée pour une durée indéterminée afin de tracer un chemin durable vers la paix charitable.
+            </div>
+          </article>
+
+          <!-- Vision & Mission -->
+          <div class="lg:col-span-5 space-y-6 reveal">
+            <article class="rounded-3xl bg-gradient-to-br from-forest-900 to-forest-800 text-white p-6 sm:p-8 shadow-md">
+              <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-white/15 text-gold-100">
+                Titre I • Vision
+              </span>
+              <h3 class="font-editorial text-xl sm:text-2xl font-bold mt-3 text-white">
+                Dignité, autonomie alimentaire et paix durable
+              </h3>
+              <p class="text-emerald-100/90 mt-3 text-sm sm:text-base leading-relaxed">
+                WPC définit la malnutrition, l'absence de soins de santé, le déficit en eau potable et la violence basée sur le genre comme des vulnérabilités accentuées par les conflits. Sa vision est de bâtir un Congo et une région des Grands Lacs où <strong>chaque déplacé interne et chaque victime de guerre retrouve sa dignité, son autonomie alimentaire et une place centrale dans une société pacifiée</strong>.
+              </p>
+            </article>
+
+            <article class="rounded-3xl bg-gold-50 border border-gold-100 p-6 sm:p-8">
+              <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-gold-100 text-gold-700">
+                Titre I • Mission
+              </span>
+              <h3 class="font-editorial text-xl sm:text-2xl font-bold mt-3 text-forest-900">
+                Transformer le traumatisme en levier de résilience
+              </h3>
+              <p class="text-slate-700 mt-3 text-sm sm:text-base leading-relaxed">
+                La mission de WPC s'articule autour de quatre piliers complémentaires :
+              </p>
+              <ul class="mt-4 space-y-2.5 text-sm sm:text-base text-ink font-medium">
+                <li class="flex items-start gap-2.5">
+                  <span class="w-2 h-2 rounded-full bg-gold-600 mt-2 shrink-0"></span>
+                  <span>L'accompagnement psychosocial (MHPSS) et éducatif des victimes ;</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="w-2 h-2 rounded-full bg-gold-600 mt-2 shrink-0"></span>
+                  <span>Le plaidoyer et la protection des droits des personnes vulnérables ;</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="w-2 h-2 rounded-full bg-gold-600 mt-2 shrink-0"></span>
+                  <span>Le développement de l'agriculture biologique communautaire ;</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="w-2 h-2 rounded-full bg-gold-600 mt-2 shrink-0"></span>
+                  <span>L'accès sécurisé à l'eau potable, à l'hygiène et à l'assainissement (WASH).</span>
+                </li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. PÔLES OPÉRATIONNELS & INGENIERIE WASH / LOGISTIQUE ==================== -->
+    <section id="poles-action" class="py-16 sm:py-24 bg-white border-b border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+          <span class="inline-block px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-forest-100 text-forest-900">
+            Article IV, XII &amp; XIII • Déploiement Terrain
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-bold text-forest-900 mt-3">
+            Pôles Opérationnels, WASH &amp; Chaîne Logistique
+          </h2>
+          <p class="text-slate-600 text-base sm:text-lg mt-3">
+            Une intervention structurée selon les normes humanitaires internationales pour répondre simultanément à l'urgence vitale et au relèvement économique.
+          </p>
+        </div>
+
+        <div class="grid lg:grid-cols-3 gap-8">
+          <!-- PÔLE 1 : JARDIN DE LA PAIX -->
+          <article class="rounded-3xl bg-alabaster border border-slate-200/90 p-7 sm:p-8 flex flex-col justify-between hover:shadow-xl hover:-translate-y-1 transition-all reveal">
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-6">
+                <div class="w-12 h-12 rounded-2xl bg-forest-100 text-forest-900 flex items-center justify-center">
+                  <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22V10" />
+                    <path d="M12 14c-4 0-7-2.8-7-6.8 4 0 7 2.8 7 6.8z" />
+                    <path d="M12 11.5c4 0 7-2.8 7-6.8-4 0-7 2.8-7 6.8z" />
+                    <path d="M4 22h16" />
+                  </svg>
+                </div>
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-white text-forest-900 border border-slate-200">
+                  Agroécologie
+                </span>
+              </div>
+
+              <h3 class="text-xl font-bold text-forest-900">
+                Pôle Jardin de la Paix
+              </h3>
+              <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">
+                Lutter durablement contre la malnutrition aiguë et restaurer l'autosuffisance alimentaire des familles déplacées sans-abri.
+              </p>
+
+              <ul class="mt-5 space-y-3 text-sm text-ink">
+                <li class="flex items-start gap-2.5">
+                  <span class="w-2 h-2 rounded-full bg-forest-600 mt-1.5 shrink-0"></span>
+                  <span><strong>Jardins biologiques communautaires :</strong> implantation de parcelles maraîchères pour garantir une nutrition saine et gratuite aux ménages vulnérables.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="w-2 h-2 rounded-full bg-forest-600 mt-1.5 shrink-0"></span>
+                  <span><strong>Formation agroécologique :</strong> transfert de techniques maraîchères durables (compostage organique, gestion de l'eau agricole, semences adaptées) réduisant la dépendance à l'aide.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="w-2 h-2 rounded-full bg-forest-600 mt-1.5 shrink-0"></span>
+                  <span><strong>Espaces d'inclusion et de paix :</strong> cohésion sociale active réunissant déplacés internes et familles d'accueil autour d'une production partagée.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="mt-7 pt-4 border-t border-slate-200 flex items-center justify-between text-xs font-bold text-forest-800">
+              <span>Autonomie Alimentaire</span>
+              <span>Uvira • Plaine de la Ruzizi</span>
+            </div>
+          </article>
+
+          <!-- PÔLE 2 : WASH & LOGISTIQUE HUMANITAIRE (INGÉNIERIE & TRAÇABILITÉ) -->
+          <article class="rounded-3xl bg-gradient-to-b from-forest-900 to-forest-950 text-white p-7 sm:p-8 flex flex-col justify-between shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all reveal border border-forest-800">
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-6">
+                <div class="w-12 h-12 rounded-2xl bg-white/15 text-sky-200 flex items-center justify-center">
+                  <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+                  </svg>
+                </div>
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-sky-400/20 text-sky-100 border border-sky-300/25">
+                  WASH &amp; Logistique
+                </span>
+              </div>
+
+              <h3 class="text-xl font-bold text-white">
+                Pôle Eau, Hygiène, Assainissement (WASH) &amp; Logistique
+              </h3>
+              <p class="text-sm text-emerald-100/85 mt-2.5 leading-relaxed">
+                Sécuriser l'accès à l'eau potable, briser la chaîne de transmission des maladies hydriques (choléra) et garantir une logistique humanitaire auditée selon l'Article XIII.
+              </p>
+
+              <ul class="mt-5 space-y-3 text-sm text-emerald-50">
+                <li class="flex items-start gap-2.5">
+                  <span class="w-2 h-2 rounded-full bg-gold-500 mt-1.5 shrink-0"></span>
+                  <span><strong>Adduction d'Eau Potable (AEP) &amp; captage :</strong> aménagement de sources protégées, réhabilitation de réseaux gravitaires, bornes-fontaines et contrôle régulier du chlore résiduel libre (CRL).</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="w-2 h-2 rounded-full bg-gold-500 mt-1.5 shrink-0"></span>
+                  <span><strong>Assainissement d'urgence sécurisé :</strong> construction et réhabilitation de blocs de latrines et douches éclairées, séparées par sexe et adaptées aux personnes à mobilité réduite (PMR) sur les sites de déplacés.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="w-2 h-2 rounded-full bg-gold-500 mt-1.5 shrink-0"></span>
+                  <span><strong>Riposte anticholérique &amp; hygiène :</strong> déploiement de stations de lavage des mains, distribution de kits WASH (jerricans, Aquatabs/PUR, savon) et sensibilisation par relais communautaires.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="w-2 h-2 rounded-full bg-gold-500 mt-1.5 shrink-0"></span>
+                  <span><strong>Logistique &amp; traçabilité (Art. XIII) :</strong> gestion informatisée des stocks, contrôle qualité des intrants et bordereaux de distribution cosignés jusqu'aux bénéficiaires finaux.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="mt-7 pt-4 border-t border-white/15 flex items-center justify-between text-xs font-bold text-gold-100">
+              <span>Standards Sphère &amp; Audit Stock</span>
+              <span>Uvira • Moyens Plateaux • Fizi</span>
+            </div>
+          </article>
+
+          <!-- PÔLE 3 : PLAIDOYER, PROTECTION & MHPSS/SEL -->
+          <article class="rounded-3xl bg-alabaster border border-slate-200/90 p-7 sm:p-8 flex flex-col justify-between hover:shadow-xl hover:-translate-y-1 transition-all reveal">
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-6">
+                <div class="w-12 h-12 rounded-2xl bg-gold-100 text-gold-700 flex items-center justify-center">
+                  <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3l7 3v6c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6l7-3z" />
+                    <path d="M9.5 12l1.7 1.7 3.3-3.4" />
+                  </svg>
+                </div>
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-white text-gold-700 border border-slate-200">
+                  Protection &amp; MHPSS
+                </span>
+              </div>
+
+              <h3 class="text-xl font-bold text-forest-900">
+                Pôle Plaidoyer, Protection &amp; Soutien Psychosocial
+              </h3>
+              <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">
+                Défendre les droits fondamentaux des déplacés, soigner les traumatismes de guerre et encadrer la petite enfance.
+              </p>
+
+              <ul class="mt-5 space-y-3 text-sm text-ink">
+                <li class="flex items-start gap-2.5">
+                  <span class="w-2 h-2 rounded-full bg-gold-600 mt-1.5 shrink-0"></span>
+                  <span><strong>Cartographie &amp; Plaidoyer :</strong> identification des besoins critiques en zone de conflit, défense des droits auprès des autorités et référencement vers les services sociaux et médicaux (VBG).</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="w-2 h-2 rounded-full bg-gold-600 mt-1.5 shrink-0"></span>
+                  <span><strong>Prise en charge psychosociale (MHPSS &amp; SEL) :</strong> accompagnement psychologique communautaire et apprentissage social et émotionnel pour reconstruire la résilience.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="w-2 h-2 rounded-full bg-gold-600 mt-1.5 shrink-0"></span>
+                  <span><strong>Protection de l'enfance :</strong> assistance préscolaire, espaces de jeux sécurisés, stimulation cognitive et activités parascolaires.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="mt-7 pt-4 border-t border-slate-200 flex items-center justify-between text-xs font-bold text-gold-700">
+              <span>Droits Humains • Enfance • SEL</span>
+              <span>Sud-Kivu, RDC</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. JOURNAL QUOTIDIEN DES ACTIVITÉS & ALERTES HUMANITAIRES ==================== -->
+    <section id="journal-terrain" class="py-16 sm:py-24 bg-alabaster border-b border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal">
+          <div class="max-w-2xl">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-gold-100 text-gold-700">
+              <span class="w-2 h-2 rounded-full bg-gold-600 animate-pulse"></span>
+              <span>Monitoring Opérationnel en Direct</span>
+            </div>
+            <h2 class="text-2xl sm:text-4xl font-bold text-forest-900 mt-3">
+              Activités quotidiennes &amp; Alertes humanitaires
+            </h2>
+            <p class="text-slate-600 text-base mt-2">
+              Suivi transparent des interventions menées par nos équipes sur le terrain et bulletins d'alerte diffusés par la Coordination de Direction.
+            </p>
+          </div>
+
+          <button
+            type="button"
+            data-action="open-admin"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-forest-900/25 text-forest-900 hover:bg-forest-900 hover:text-white font-semibold text-sm shadow-xs transition-all cursor-pointer self-start md:self-auto"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            <span>Publier une activité ou une alerte</span>
+          </button>
+        </div>
+
+        <!-- BULLETINS D'ALERTE HUMANITAIRE -->
+        <div class="mb-12 reveal">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-lg font-bold text-red-800 flex items-center gap-2">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                <line x1="12" y1="9" x2="12" y2="13"></line>
+                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+              </svg>
+              <span>Alertes humanitaires actives</span>
+            </h3>
+            <span id="alerts-counter-pill" class="text-xs font-bold px-3 py-1 rounded-full bg-red-100 text-red-800">
+              0 alerte
+            </span>
+          </div>
+          <div id="alerts-grid" class="grid md:grid-cols-2 gap-5"></div>
+        </div>
+
+        <!-- BARRE DE FILTRAGE & RECHERCHE DES ACTIVITÉS -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-8 reveal">
+          <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filtrer les activités par pôle">
+            <button type="button" data-filter="ALL" class="pole-filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-forest-900 text-white shadow-xs transition-all cursor-pointer">
+              Toutes les activités
+            </button>
+            <button type="button" data-filter="WASH & Logistique" class="pole-filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-forest-900 transition-all cursor-pointer">
+              WASH &amp; Logistique
+            </button>
+            <button type="button" data-filter="Jardin de la Paix" class="pole-filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-forest-900 transition-all cursor-pointer">
+              Jardin de la Paix
+            </button>
+            <button type="button" data-filter="Protection & MHPSS" class="pole-filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-forest-900 transition-all cursor-pointer">
+              Protection &amp; MHPSS
+            </button>
+          </div>
+
+          <div class="relative w-full lg:w-72">
+            <input
+              type="search"
+              id="activity-search-input"
+              placeholder="Rechercher une localité, un projet..."
+              aria-label="Rechercher dans les activités"
+              class="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-200 bg-white text-sm focus:border-forest-900 focus:ring-2 focus:ring-forest-900/15 outline-none"
+            />
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </div>
+        </div>
+
+        <!-- GRILLE DES ACTIVITÉS QUOTIDIENNES -->
+        <div id="activities-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. VALEURS FONDAMENTALES & GOUVERNANCE AUDITÉE ==================== -->
+    <section id="gouvernance" class="py-16 sm:py-24 bg-white border-b border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-12 reveal">
+          <span class="inline-block px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-forest-100 text-forest-900">
+            Titre III &amp; IV • Éthique et Redevabilité
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-bold text-forest-900 mt-3">
+            Valeurs fondamentales &amp; Gouvernance statutaire
+          </h2>
+          <p class="text-slate-600 text-base sm:text-lg mt-3">
+            Chaque membre et organe de The Way of Peace Charity est lié par sept principes éthiques stricts et un mécanisme rigoureux d'audit financier.
+          </p>
+        </div>
+
+        <!-- Les 7 Valeurs Fondamentales (Article VIII) + Adhésion (Article V & VI) -->
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-14 reveal">
+          <div class="p-6 rounded-2xl bg-alabaster border border-slate-200/80">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-forest-900 text-gold-500 text-xs font-bold mb-3">01</span>
+            <h3 class="font-bold text-forest-900 text-base">Dignité Humaine</h3>
+            <p class="text-sm text-slate-600 mt-1.5">Respect inconditionnel de chaque personne déplacée et vulnérable, sans discrimination.</p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-alabaster border border-slate-200/80">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-forest-900 text-gold-500 text-xs font-bold mb-3">02</span>
+            <h3 class="font-bold text-forest-900 text-base">Solidarité inclusive</h3>
+            <p class="text-sm text-slate-600 mt-1.5">Unir les familles déplacées et les communautés hôtes dans des solutions collectives.</p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-alabaster border border-slate-200/80">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-forest-900 text-gold-500 text-xs font-bold mb-3">03</span>
+            <h3 class="font-bold text-forest-900 text-base">Résilience par l'Autonomie</h3>
+            <p class="text-sm text-slate-600 mt-1.5">Privilégier le renforcement des capacités locales afin de réduire la dépendance à l'aide.</p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-alabaster border border-slate-200/80">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-forest-900 text-gold-500 text-xs font-bold mb-3">04</span>
+            <h3 class="font-bold text-forest-900 text-base">Non-Violence</h3>
+            <p class="text-sm text-slate-600 mt-1.5">Promouvoir la résolution pacifique des conflits et le dialogue communautaire.</p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-alabaster border border-slate-200/80">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-forest-900 text-gold-500 text-xs font-bold mb-3">05</span>
+            <h3 class="font-bold text-forest-900 text-base">Paix</h3>
+            <p class="text-sm text-slate-600 mt-1.5">Œuvrer pour la cohésion sociale durable au Sud-Kivu et dans les Grands Lacs.</p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-alabaster border border-slate-200/80">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-forest-900 text-gold-500 text-xs font-bold mb-3">06</span>
+            <h3 class="font-bold text-forest-900 text-base">Intégrité</h3>
+            <p class="text-sm text-slate-600 mt-1.5">Tolérance zéro contre toute fraude, détournement de fonds ou blanchiment illicite (Art. VII &amp; XV).</p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-alabaster border border-slate-200/80">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-forest-900 text-gold-500 text-xs font-bold mb-3">07</span>
+            <h3 class="font-bold text-forest-900 text-base">Transparence</h3>
+            <p class="text-sm text-slate-600 mt-1.5">Redevabilité totale dans la gestion des dons, des stocks logistiques et des résultats.</p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-forest-50 border border-forest-100">
+            <span class="inline-flex items-center justify-center px-2.5 h-8 rounded-lg bg-forest-800 text-white text-xs font-bold mb-3">Art. V-VI</span>
+            <h3 class="font-bold text-forest-900 text-base">Adhésion sans frais</h3>
+            <p class="text-sm text-slate-700 mt-1.5">Membres Fondateurs, Effectifs et d'Honneur : ouverte à tout adulte de bonne moralité, sans frais d'adhésion.</p>
+          </div>
+        </div>
+
+        <!-- Organes de gouvernance & Bureau fondateur -->
+        <div class="grid lg:grid-cols-12 gap-8 reveal">
+          <div class="lg:col-span-7 bg-alabaster rounded-3xl border border-slate-200/80 p-6 sm:p-8 space-y-5">
+            <h3 class="font-editorial text-xl sm:text-2xl font-bold text-forest-900">
+              Organes dirigeants &amp; Contrôle financier (Articles IX – XVI)
+            </h3>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div class="bg-white p-4 rounded-2xl border border-slate-200/70">
+                <h4 class="font-bold text-forest-900 text-sm">Conseil d'Administration (C.A.)</h4>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                  Composé des membres fondateurs et d'experts en paix ; définit la stratégie globale (mandat de 3 ans renouvelable par alternance).
+                </p>
+              </div>
+              <div class="bg-white p-4 rounded-2xl border border-slate-200/70">
+                <h4 class="font-bold text-forest-900 text-sm">Coordination de Direction (C.D.)</h4>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                  Moteur exécutif de l'ASBL : supervise l'exécution opérationnelle des projets et pilote les relations partenaires.
+                </p>
+              </div>
+              <div class="bg-white p-4 rounded-2xl border border-slate-200/70">
+                <h4 class="font-bold text-forest-900 text-sm">Logistique &amp; Finances (Art. XIII)</h4>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                  Garantit la transparence des fonds, la tenue rigoureuse des comptes et la distribution traçable du matériel aux bénéficiaires.
+                </p>
+              </div>
+              <div class="bg-white p-4 rounded-2xl border border-slate-200/70">
+                <h4 class="font-bold text-forest-900 text-sm">Double Signature &amp; Audit (Art. XVI)</h4>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                  Cosignature obligatoire (Coordonnateur + Responsable des Finances) et vérification annuelle par deux commissaires aux comptes (exercice 1er janv. – 31 déc.).
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 bg-forest-950 text-white rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-white/10 text-gold-100">
+                Ratification du 11 Janvier 2026 • Uvira
+              </span>
+              <h3 class="font-editorial text-xl sm:text-2xl font-bold mt-3 text-white">
+                Bureau Fondateur de WPC
+              </h3>
+
+              <div class="mt-5 space-y-3">
+                <div class="p-3.5 rounded-2xl bg-white/10 border border-white/10 flex items-center justify-between">
+                  <div>
+                    <div class="text-xs uppercase tracking-wider text-gold-500 font-bold">Président</div>
+                    <div class="font-bold text-white text-base">Maenda Pascal Michel</div>
+                  </div>
+                  <span class="text-xs px-2.5 py-1 rounded-lg bg-forest-800 text-emerald-100 font-semibold">C.A.</span>
+                </div>
+
+                <div class="p-3.5 rounded-2xl bg-white/10 border border-white/10 flex items-center justify-between">
+                  <div>
+                    <div class="text-xs uppercase tracking-wider text-gold-500 font-bold">Vice-Président</div>
+                    <div class="font-bold text-white text-base">Armand Sikiri Nakabiri</div>
+                  </div>
+                  <span class="text-xs px-2.5 py-1 rounded-lg bg-forest-800 text-emerald-100 font-semibold">C.A.</span>
+                </div>
+
+                <div class="p-3.5 rounded-2xl bg-white/10 border border-white/10 flex items-center justify-between">
+                  <div>
+                    <div class="text-xs uppercase tracking-wider text-gold-500 font-bold">Secrétaire</div>
+                    <div class="font-bold text-white text-base">Zakayo Maurice</div>
+                  </div>
+                  <span class="text-xs px-2.5 py-1 rounded-lg bg-forest-800 text-emerald-100 font-semibold">C.A.</span>
+                </div>
+              </div>
+            </div>
+
+            <p class="text-xs text-emerald-100/75 mt-5 pt-4 border-t border-white/15">
+              Statut approuvé et ratifié par l'Assemblée Constitutive à Uvira (Sud-Kivu, RD Congo) le 11 janvier 2026.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. PARTENARIAT & CONTACT INSTITUTIONNEL ==================== -->
+    <section id="partenariat" class="py-16 sm:py-24 bg-alabaster">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-10 items-start">
+          <div class="lg:col-span-5 space-y-6 reveal">
+            <span class="inline-block px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-gold-100 text-gold-700">
+              Coopération &amp; Bailleurs
+            </span>
+            <h2 class="text-2xl sm:text-4xl font-bold text-forest-900">
+              S'engager aux côtés de The Way of Peace Charity
+            </h2>
+            <p class="text-slate-600 leading-relaxed">
+              Conformément aux Articles XIV et XV de nos statuts, WPC collabore avec les agences humanitaires, partenaires gouvernementaux, fondations privées et volontaires partageant nos valeurs d'intégrité, de non-violence et d'autonomie alimentaire.
+            </p>
+
+            <div class="space-y-4 pt-1">
+              <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-white border border-slate-200/80">
+                <div class="w-10 h-10 rounded-xl bg-forest-100 text-forest-900 flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="font-bold text-forest-900 text-sm">Siège Social (Article II)</h3>
+                  <p class="text-sm text-slate-600 mt-0.5">Uvira, Province du Sud-Kivu, République Démocratique du Congo</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-white border border-slate-200/80">
+                <div class="w-10 h-10 rounded-xl bg-gold-100 text-gold-700 flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="font-bold text-forest-900 text-sm">Rayon d'intervention</h3>
+                  <p class="text-sm text-slate-600 mt-0.5">Uvira, Plaine de la Ruzizi, Moyens Plateaux, Fizi, Walungu et Kalehe</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Formulaire institutionnel -->
+          <div class="lg:col-span-7 bg-white rounded-3xl border border-slate-200/80 p-6 sm:p-9 shadow-xs reveal">
+            <h3 class="font-editorial text-xl sm:text-2xl font-bold text-forest-900">
+              Transmettre une requête à la Coordination de Direction
+            </h3>
+            <p class="text-sm text-slate-600 mt-1.5 mb-6">
+              Partenariat technique ou financier, appui WASH/Agroécologie ou demande d'adhésion volontaire.
+            </p>
+
+            <form id="institution-contact-form" novalidate class="space-y-4">
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="c-name" class="block text-sm font-semibold text-ink mb-1.5">Nom complet / Organisation *</label>
+                  <input type="text" id="c-name" required placeholder="Votre nom ou institution" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-forest-900 focus:ring-2 focus:ring-forest-900/15 outline-none" />
+                </div>
+                <div>
+                  <label for="c-email" class="block text-sm font-semibold text-ink mb-1.5">Adresse e-mail *</label>
+                  <input type="email" id="c-email" required placeholder="nom@organisation.org" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-forest-900 focus:ring-2 focus:ring-forest-900/15 outline-none" />
+                </div>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="c-subject" class="block text-sm font-semibold text-ink mb-1.5">Objet de la démarche</label>
+                  <select id="c-subject" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white focus:border-forest-900 focus:ring-2 focus:ring-forest-900/15 outline-none">
+                    <option value="Partenariat Financier / Bailleur">Partenariat Financier / Bailleur</option>
+                    <option value="Coopération WASH & Logistique">Coopération WASH &amp; Logistique</option>
+                    <option value="Programme Jardin de la Paix (Agroécologie)">Programme Jardin de la Paix (Agroécologie)</option>
+                    <option value="Protection, Enfance & MHPSS">Protection, Enfance &amp; MHPSS</option>
+                    <option value="Demande d'adhésion (ASBL sans frais)">Demande d'adhésion (ASBL sans frais)</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="c-location" class="block text-sm font-semibold text-ink mb-1.5">Ville / Pays</label>
+                  <input type="text" id="c-location" placeholder="Uvira, Bukavu, Kinshasa..." class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-forest-900 focus:ring-2 focus:ring-forest-900/15 outline-none" />
+                </div>
+              </div>
+
+              <div>
+                <label for="c-message" class="block text-sm font-semibold text-ink mb-1.5">Message détaillé *</label>
+                <textarea id="c-message" rows="4" required placeholder="Décrivez votre proposition ou demande..." class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-forest-900 focus:ring-2 focus:ring-forest-900/15 outline-none resize-y"></textarea>
+              </div>
+
+              <div class="pt-1 flex flex-wrap items-center justify-between gap-4">
+                <button type="submit" class="px-6 py-3.5 rounded-xl bg-forest-900 hover:bg-forest-800 text-white font-bold text-sm sm:text-base shadow-sm transition-all cursor-pointer">
+                  Soumettre au secrétariat WPC
+                </button>
+                <span class="text-xs text-slate-500">Traitement confidentiel • Siège d'Uvira</span>
+              </div>
+
+              <div id="c-feedback" class="hidden p-4 rounded-2xl text-sm font-medium" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== PIED DE PAGE INSTITUTIONNEL & ARCHITECTURE DEVOPS ==================== -->
+  <footer class="bg-forest-950 text-emerald-100/80 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8 border-b border-white/10">
+        <div>
+          <div class="font-editorial text-xl font-bold text-white">
+            The Way of Peace Charity (WPC) — ASBL
+          </div>
+          <p class="text-sm text-emerald-100/75 mt-1">
+            Siège social : Uvira, Sud-Kivu, République Démocratique du Congo • Statuts ratifiés le 11 janvier 2026.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-5 text-sm">
+          <a href="#contexte-vision" class="hover:text-gold-500 transition-colors">Vision &amp; Mission</a>
+          <a href="#poles-action" class="hover:text-gold-500 transition-colors">Pôles &amp; WASH</a>
+          <a href="#journal-terrain" class="hover:text-gold-500 transition-colors">Journal &amp; Alertes</a>
+          <a href="#gouvernance" class="hover:text-gold-500 transition-colors">Gouvernance</a>
+          <button type="button" data-action="open-admin" class="text-gold-500 hover:underline font-semibold cursor-pointer">
+            Espace Coordination
+          </button>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row justify-between gap-3 text-xs text-emerald-100/60">
+        <span>© 2026 The Way of Peace Charity (WPC). Tous droits réservés.</span>
+        <span>Dignité • Solidarité • Autonomie • Non-Violence • Paix • Intégrité • Transparence</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODALE ESPACE COORDINATION / ADMINISTRATION ==================== -->
+  <div id="admin-modal" class="fixed inset-0 z-50 hidden overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="admin-dialog-title">
+    <div id="admin-backdrop" class="fixed inset-0 bg-forest-950/80 backdrop-blur-xs transition-opacity"></div>
+
+    <div class="relative min-h-screen flex items-center justify-center p-4">
+      <div class="relative w-full max-w-3xl bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden my-8">
+        <!-- Header Modale -->
+        <div class="bg-forest-900 text-white px-6 py-5 flex items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-gold-500">Console Opérationnelle WPC</span>
+            <h3 id="admin-dialog-title" class="font-editorial text-xl font-bold text-white">
+              Espace Coordination — Publication d'Activités &amp; Alertes
+            </h3>
+          </div>
+          <button type="button" data-action="close-admin" aria-label="Fermer" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-white cursor-pointer">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <!-- VUE 1 : AUTHENTIFICATION -->
+        <div id="admin-auth-panel" class="p-6 sm:p-8 space-y-5">
+          <div class="p-4 rounded-2xl bg-gold-50 border border-gold-100 text-sm text-ink">
+            <strong>Accès réservé au propriétaire et à la Coordination de Direction :</strong> Publiez en temps réel vos rapports d'activités quotidiennes et alertes humanitaires. Code initial : <code class="px-2 py-0.5 rounded bg-white border border-gold-200 font-bold text-forest-900">WPC2026</code> (personnalisable après connexion).
+          </div>
+
+          <form id="admin-auth-form" class="space-y-4">
+            <div>
+              <label for="admin-pin-field" class="block text-sm font-semibold text-ink mb-1.5">Code d'accès Coordination</label>
+              <input type="password" id="admin-pin-field" required placeholder="Saisissez le code d'accès..." class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-forest-900 focus:ring-2 focus:ring-forest-900/15 outline-none" />
+            </div>
+            <p id="admin-auth-error" class="hidden text-sm font-semibold text-red-700"></p>
+            <div class="flex justify-end gap-3">
+              <button type="button" data-action="close-admin" class="px-5 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm cursor-pointer">
+                Fermer
+              </button>
+              <button type="submit" class="px-6 py-2.5 rounded-xl bg-forest-900 hover:bg-forest-800 text-white font-bold text-sm cursor-pointer">
+                Accéder à la console
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- VUE 2 : TABLEAU DE BORD PROPRIÉTAIRE -->
+        <div id="admin-console-panel" class="hidden p-6 sm:p-8 space-y-6 max-h-[82vh] overflow-y-auto">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
+            <div class="flex flex-wrap gap-2">
+              <button type="button" data-tab="activity" class="admin-tab-btn px-4 py-2 rounded-xl text-sm font-bold bg-forest-900 text-white cursor-pointer">
+                + Publier une activité
+              </button>
+              <button type="button" data-tab="alert" class="admin-tab-btn px-4 py-2 rounded-xl text-sm font-bold bg-slate-100 text-slate-700 cursor-pointer">
+                + Diffuser une alerte
+              </button>
+              <button type="button" data-tab="ops" class="admin-tab-btn px-4 py-2 rounded-xl text-sm font-bold bg-slate-100 text-slate-700 cursor-pointer">
+                Gestion &amp; Sauvegarde JSON
+              </button>
+            </div>
+            <button type="button" data-action="logout-admin" class="text-xs font-semibold text-slate-500 hover:text-red-700 underline cursor-pointer">
+              Verrouiller
+            </button>
+          </div>
+
+          <div id="admin-status-toast" class="hidden p-3.5 rounded-xl bg-forest-100 text-forest-900 text-sm font-semibold" role="status"></div>
+
+          <!-- FORMULAIRE ACTIVITÉ QUOTIDIENNE -->
+          <form id="form-new-activity" class="space-y-4">
+            <h4 class="font-bold text-forest-900 text-base">Publier une activité quotidienne sur le terrain</h4>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="f-act-title" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1">Titre de l'intervention *</label>
+                <input type="text" id="f-act-title" required placeholder="Ex. : Chloration d'eau potable et remise de kits WASH" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-forest-900 outline-none" />
+              </div>
+              <div>
+                <label for="f-act-pole" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1">Pôle opérationnel *</label>
+                <select id="f-act-pole" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:border-forest-900 outline-none">
+                  <option value="WASH & Logistique">WASH &amp; Logistique</option>
+                  <option value="Jardin de la Paix">Jardin de la Paix (Agroécologie)</option>
+                  <option value="Protection & MHPSS">Protection &amp; MHPSS / SEL</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-3 gap-4">
+              <div>
+                <label for="f-act-date" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1">Date *</label>
+                <input type="date" id="f-act-date" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-forest-900 outline-none" />
+              </div>
+              <div>
+                <label for="f-act-zone" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1">Localité / Site *</label>
+                <input type="text" id="f-act-zone" required placeholder="Ex. : Uvira / Plaine de la Ruzizi" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-forest-900 outline-none" />
+              </div>
+              <div>
+                <label for="f-act-impact" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1">Bénéficiaires / Volume</label>
+                <input type="text" id="f-act-impact" placeholder="Ex. : 180 ménages déplacés" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-forest-900 outline-none" />
+              </div>
+            </div>
+
+            <div>
+              <label for="f-act-desc" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1">Compte rendu opérationnel *</label>
+              <textarea id="f-act-desc" rows="3" required placeholder="Détails de l'action menée, résultats obtenus et suivi logistique..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-forest-900 outline-none"></textarea>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="f-act-url" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1">URL image (optionnel)</label>
+                <input type="url" id="f-act-url" placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-forest-900 outline-none" />
+              </div>
+              <div>
+                <label for="f-act-file" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1">Ou photo depuis téléphone/PC</label>
+                <input type="file" id="f-act-file" accept="image/*" class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-forest-100 file:text-forest-900" />
+              </div>
+            </div>
+
+            <div class="pt-2 flex justify-end">
+              <button type="submit" class="px-6 py-3 rounded-xl bg-forest-900 hover:bg-forest-800 text-white font-bold text-sm shadow-sm cursor-pointer">
+                Publier l'activité en direct
+              </button>
+            </div>
+          </form>
+
+          <!-- FORMULAIRE ALERTE HUMANITAIRE -->
+          <form id="form-new-alert" class="hidden space-y-4">
+            <h4 class="font-bold text-red-800 text-base">Diffuser une alerte humanitaire prioritaire</h4>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="f-alert-level" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1">Niveau d'alerte *</label>
+                <select id="f-alert-level" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:border-red-700 outline-none">
+                  <option value="Urgence Critique">Urgence Critique</option>
+                  <option value="Alerte WASH / Choléra">Alerte WASH / Choléra</option>
+                  <option value="Afflux de Déplacés (PDI)">Afflux de Déplacés (PDI)</option>
+                  <option value="Alerte Nutritionnelle">Alerte Nutritionnelle</option>
+                </select>
+              </div>
+              <div>
+                <label for="f-alert-zone" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1">Zone touchée *</label>
+                <input type="text" id="f-alert-zone" required placeholder="Ex. : Plaine de la Ruzizi / Uvira" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-red-700 outline-none" />
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="f-alert-title" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1">Titre du bulletin d'alerte *</label>
+                <input type="text" id="f-alert-title" required placeholder="Ex. : Pénurie critique d'eau salubre sur le site..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-red-700 outline-none" />
+              </div>
+              <div>
+                <label for="f-alert-date" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1">Date *</label>
+                <input type="date" id="f-alert-date" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-red-700 outline-none" />
+              </div>
+            </div>
+
+            <div>
+              <label for="f-alert-desc" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1">Description de l'urgence et besoins immédiats *</label>
+              <textarea id="f-alert-desc" rows="3" required placeholder="Précisez la situation constatée et les besoins urgents en WASH, abris, vivres ou protection..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-red-700 outline-none"></textarea>
+            </div>
+
+            <div class="pt-2 flex justify-end">
+              <button type="submit" class="px-6 py-3 rounded-xl bg-red-700 hover:bg-red-800 text-white font-bold text-sm shadow-sm cursor-pointer">
+                Publier l'alerte en haut du site
+              </button>
+            </div>
+          </form>
+
+          <!-- PANNEAU GESTION, EXPORT JSON & CODE D'ACCÈS -->
+          <div id="panel-ops-manage" class="hidden space-y-6">
+            <div>
+              <h4 class="font-bold text-forest-900 text-xs uppercase tracking-wider mb-2.5">Alertes publiées</h4>
+              <div id="manage-alerts-list" class="space-y-2"></div>
+            </div>
+
+            <div>
+              <h4 class="font-bold text-forest-900 text-xs uppercase tracking-wider mb-2.5">Activités publiées</h4>
+              <div id="manage-activities-list" class="space-y-2"></div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-alabaster border border-slate-200 space-y-3">
+              <h4 class="font-bold text-forest-900 text-sm">Sauvegarde portable &amp; Restauration (JSON)</h4>
+              <p class="text-xs text-slate-600">
+                Exportez l'ensemble des publications au format JSON pour archivage officiel ou transfert vers un autre poste.
+              </p>
+              <div class="flex flex-wrap gap-2.5">
+                <button type="button" data-action="export-json" class="px-4 py-2 rounded-xl bg-forest-900 text-white text-xs font-bold cursor-pointer">
+                  Exporter sauvegarde (.json)
+                </button>
+                <label class="px-4 py-2 rounded-xl bg-white border border-slate-300 text-ink text-xs font-bold cursor-pointer hover:bg-slate-50">
+                  Importer sauvegarde (.json)
+                  <input type="file" id="import-json-input" accept=".json" class="hidden" />
+                </label>
+                <button type="button" data-action="reset-defaults" class="px-4 py-2 rounded-xl bg-white border border-red-200 text-red-700 text-xs font-bold cursor-pointer hover:bg-red-50">
+                  Réinitialiser par défaut
+                </button>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-gold-50 border border-gold-100 space-y-3">
+              <h4 class="font-bold text-forest-900 text-sm">Sécurité : Modifier le code d'accès Coordination</h4>
+              <div class="flex flex-col sm:flex-row gap-2.5">
+                <input type="text" id="new-admin-pin" placeholder="Nouveau code (min. 4 caractères)" class="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm" />
+                <button type="button" data-action="update-pin" class="px-4 py-2 rounded-xl bg-gold-600 text-white text-xs font-bold cursor-pointer">
+                  Enregistrer le code
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ARCHITECTURE LOGICIELLE ES6+ MODULAIRE ==================== -->
+  <script>
+    /**
+     * WPCApp — Contrôleur applicatif autonome pour The Way of Peace Charity (Uvira, Sud-Kivu, RDC)
+     * Gestion d'état persistante, protection XSS stricte, filtrage temps réel et console Coordination.
+     */
+    const WPCApp = (() => {
+      const STORAGE = {
+        ACTIVITIES: 'wpc_uvira_activities_store_v2',
+        ALERTS: 'wpc_uvira_alerts_store_v2',
+        PIN: 'wpc_uvira_coord_pin_v2',
+        SESSION: 'wpc_uvira_coord_auth_v2'
+      };
+
+      const DEFAULT_PIN = 'WPC2026';
+
+      const SEED_ALERTS = [
+        {
+          id: 'al-2026-01',
+          level: 'Alerte WASH / Choléra',
+          zone: 'Plaine de la Ruzizi & Quartiers périphériques d’Uvira',
+          title: 'Tension critique sur les points d’eau potable et besoin urgent en kits de chloration',
+          date: '2026-12-12',
+          description: 'Les équipes terrain de WPC signalent une surcharge des points d’eau communautaires suite aux nouveaux mouvements de populations déplacées. Mobilisation logistique en cours pour la distribution d’Aquatabs, jerricans et l’installation de stations de lavage des mains.'
+        }
+      ];
+
+      const SEED_ACTIVITIES = [
+        {
+          id: 'act-2026-01',
+          title: 'Distribution auditée de 160 kits WASH et contrôle du chlore résiduel libre',
+          pole: 'WASH & Logistique',
+          date: '2026-12-13',
+          zone: 'Site spontané de Kasenga, Uvira',
+          impact: '160 ménages (840 personnes)',
+          description: 'Déploiement conjoint du Pôle WASH et de la Logistique (Article XIII) : remise traçable sur bordereaux cosignés de jerricans propres, comprimés de purification d’eau, savons et séances pratiques d’hygiène familiale.',
+          image: ''
+        },
+        {
+          id: 'act-2026-02',
+          title: 'Mise en culture du Jardin biologique de la Paix et atelier de compostage',
+          pole: 'Jardin de la Paix',
+          date: '2026-12-09',
+          zone: 'Plaine de la Ruzizi, Territoire d’Uvira',
+          impact: '70 familles déplacées et hôtes',
+          description: 'Aménagement de planches maraîchères biologiques riches en micronutriments (amarante, épinards, haricots) et formation aux techniques agroécologiques durables pour renforcer l’autonomie nutritionnelle.',
+          image: ''
+        },
+        {
+          id: 'act-2026-03',
+          title: 'Espace d’apprentissage social et émotionnel (SEL) et appui préscolaire',
+          pole: 'Protection & MHPSS',
+          date: '2026-12-05',
+          zone: 'Centre communautaire d’Uvira',
+          impact: '95 enfants déplacés (4 à 12 ans)',
+          description: 'Encadrement psychosocial (MHPSS), activités de stimulation cognitive et jeux éducatifs dirigés par le Pôle Plaidoyer et Protection pour les enfants affectés par les déplacements forcés.',
+          image: ''
+        }
+      ];
+
+      const state = {
+        filterPole: 'ALL',
+        searchQuery: ''
+      };
+
+      /* Utilitaires sécurisés */
+      const escapeHTML = (value) =>
+        String(value ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+
+      const formatDate = (iso) => {
+        if (!iso) return '';
+        const parts = iso.split('-');
+        if (parts.length !== 3) return iso;
+        const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+        return d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+      };
+
+      const readStore = (key, fallback) => {
+        try {
+          const raw = localStorage.getItem(key);
+          if (!raw) {
+            localStorage.setItem(key, JSON.stringify(fallback));
+            return [...fallback];
+          }
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [...fallback];
+        } catch {
+          return [...fallback];
+        }
+      };
+
+      const writeStore = (key, data) => {
+        try {
+          localStorage.setItem(key, JSON.stringify(data));
+        } catch (err) {
+          console.error('Erreur de persistance locale :', err);
+        }
+      };
+
+      const getActivities = () => readStore(STORAGE.ACTIVITIES, SEED_ACTIVITIES);
+      const saveActivities = (items) => writeStore(STORAGE.ACTIVITIES, items);
+      const getAlerts = () => readStore(STORAGE.ALERTS, SEED_ALERTS);
+      const saveAlerts = (items) => writeStore(STORAGE.ALERTS, items);
+      const getPin = () => localStorage.getItem(STORAGE.PIN) || DEFAULT_PIN;
+
+      /* Rendu des alertes humanitaires */
+      const renderAlerts = () => {
+        const alerts = getAlerts();
+        const banner = document.getElementById('urgent-alert-banner');
+        const bannerLevel = document.getElementById('banner-level');
+        const bannerMsg = document.getElementById('banner-message');
+        const grid = document.getElementById('alerts-grid');
+        const pill = document.getElementById('alerts-counter-pill');
+
+        if (pill) {
+          pill.textContent = alerts.length > 1 ? `${alerts.length} alertes actives` : `${alerts.length} alerte active`;
+        }
+
+        if (alerts.length === 0) {
+          if (banner) banner.classList.add('hidden');
+          if (grid) {
+            grid.innerHTML = `<div class="md:col-span-2 p-6 rounded-2xl bg-white border border-slate-200 text-sm text-slate-600">Aucune alerte humanitaire urgente en cours.</div>`;
+          }
+          return;
+        }
+
+        const top = alerts[0];
+        if (banner && bannerLevel && bannerMsg) {
+          banner.classList.remove('hidden');
+          bannerLevel.textContent = top.level;
+          bannerMsg.textContent = `${top.zone} — ${top.title}`;
+        }
+
+        if (grid) {
+          grid.innerHTML = alerts
+            .map(
+              (item) => `
+              <article class="p-5 sm:p-6 rounded-2xl bg-red-50/90 border border-red-200 shadow-xs flex flex-col justify-between">
+                <div>
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                    <span class="px-2.5 py-1 rounded-full text-xs font-bold uppercase tracking-wide bg-red-700 text-white">${escapeHTML(item.level)}</span>
+                    <span class="text-xs font-semibold text-red-900">${escapeHTML(formatDate(item.date))}</span>
+                  </div>
+                  <h4 class="font-bold text-ink text-base sm:text-lg">${escapeHTML(item.title)}</h4>
+                  <p class="text-xs font-bold text-red-800 mt-1">Zone : ${escapeHTML(item.zone)}</p>
+                  <p class="text-sm text-slate-700 mt-2.5 leading-relaxed">${escapeHTML(item.description)}</p>
+                </div>
+              </article>
+            `
+            )
+            .join('');
+        }
+      };
+
+      /* Rendu des activités quotidiennes */
+      const renderActivities = () => {
+        const all = getActivities();
+        const badge = document.getElementById('header-live-badge');
+        const grid = document.getElementById('activities-grid');
+        if (badge) badge.textContent = String(all.length);
+        if (!grid) return;
+
+        const q = state.searchQuery.trim().toLowerCase();
+        const filtered = all.filter((act) => {
+          const matchPole = state.filterPole === 'ALL' || act.pole === state.filterPole;
+          const matchText =
+            !q ||
+            act.title.toLowerCase().includes(q) ||
+            act.zone.toLowerCase().includes(q) ||
+            act.description.toLowerCase().includes(q);
+          return matchPole && matchText;
+        });
+
+        if (filtered.length === 0) {
+          grid.innerHTML = `<div class="md:col-span-2 lg:col-span-3 p-8 rounded-3xl bg-white border border-slate-200 text-center text-slate-600 text-sm">Aucune activité ne correspond aux critères sélectionnés.</div>`;
+          return;
+        }
+
+        grid.innerHTML = filtered
+          .map((act) => {
+            let tagStyle = 'bg-forest-100 text-forest-900';
+            if (act.pole === 'WASH & Logistique') tagStyle = 'bg-sky-100 text-sky-900';
+            if (act.pole === 'Protection & MHPSS') tagStyle = 'bg-gold-100 text-gold-700';
+
+            const media = act.image
+              ? `<div class="h-48 w-full overflow-hidden bg-slate-100 border-b border-slate-200">
+                  <img src="${escapeHTML(act.image)}" alt="${escapeHTML(act.title)}" class="w-full h-full object-cover" onerror="this.parentElement.style.display='none'" />
+                 </div>`
+              : '';
+
+            const impactFooter = act.impact
+              ? `<div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                  <span class="text-slate-500 font-medium">Impact direct :</span>
+                  <span class="font-bold text-forest-900">${escapeHTML(act.impact)}</span>
+                 </div>`
+              : '';
+
+            return `
+              <article class="rounded-3xl bg-white border border-slate-200/90 overflow-hidden shadow-xs hover:shadow-lg transition-all flex flex-col justify-between">
+                <div>
+                  ${media}
+                  <div class="p-6">
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                      <span class="px-3 py-1 rounded-full text-xs font-bold ${tagStyle}">${escapeHTML(act.pole)}</span>
+                      <span class="text-xs font-medium text-slate-500">${escapeHTML(formatDate(act.date))}</span>
+                    </div>
+                    <h3 class="font-bold text-ink text-lg leading-snug">${escapeHTML(act.title)}</h3>
+                    <p class="text-xs font-semibold text-gold-700 mt-1.5">${escapeHTML(act.zone)}</p>
+                    <p class="text-sm text-slate-600 mt-3 leading-relaxed">${escapeHTML(act.description)}</p>
+                  </div>
+                </div>
+                <div class="px-6 pb-5">${impactFooter}</div>
+              </article>
+            `;
+          })
+          .join('');
+      };
+
+      /* Rendu des listes d'administration */
+      const renderAdminManageLists = () => {
+        const alertsEl = document.getElementById('manage-alerts-list');
+        const actsEl = document.getElementById('manage-activities-list');
+        const alerts = getAlerts();
+        const acts = getActivities();
+
+        if (alertsEl) {
+          alertsEl.innerHTML = alerts.length
+            ? alerts
+                .map(
+                  (a) => `
+                <div class="p-3 rounded-xl bg-red-50 border border-red-200 flex items-center justify-between gap-3 text-xs">
+                  <div class="min-w-0">
+                    <span class="font-bold text-red-900 block truncate">${escapeHTML(a.title)}</span>
+                    <span class="text-slate-600">${escapeHTML(a.zone)} • ${escapeHTML(a.date)}</span>
+                  </div>
+                  <button type="button" data-delete-alert="${escapeHTML(a.id)}" class="px-2.5 py-1.5 rounded-lg bg-white border border-red-200 text-red-700 font-bold shrink-0 cursor-pointer">Supprimer</button>
+                </div>`
+                )
+                .join('')
+            : '<p class="text-xs text-slate-500">Aucune alerte active.</p>';
+        }
+
+        if (actsEl) {
+          actsEl.innerHTML = acts.length
+            ? acts
+                .map(
+                  (ac) => `
+                <div class="p-3 rounded-xl bg-alabaster border border-slate-200 flex items-center justify-between gap-3 text-xs">
+                  <div class="min-w-0">
+                    <span class="font-bold text-forest-900 block truncate">${escapeHTML(ac.title)}</span>
+                    <span class="text-slate-600">${escapeHTML(ac.pole)} • ${escapeHTML(ac.date)}</span>
+                  </div>
+                  <button type="button" data-delete-activity="${escapeHTML(ac.id)}" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 text-red-700 font-bold shrink-0 cursor-pointer">Supprimer</button>
+                </div>`
+                )
+                .join('')
+            : '<p class="text-xs text-slate-500">Aucune activité publiée.</p>';
+        }
+      };
+
+      const showToast = (msg) => {
+        const toast = document.getElementById('admin-status-toast');
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.classList.remove('hidden');
+        setTimeout(() => toast.classList.add('hidden'), 4000);
+      };
+
+      const setAuthState = (authed) => {
+        const authPanel = document.getElementById('admin-auth-panel');
+        const consolePanel = document.getElementById('admin-console-panel');
+        if (!authPanel || !consolePanel) return;
+        if (authed) {
+          authPanel.classList.add('hidden');
+          consolePanel.classList.remove('hidden');
+          renderAdminManageLists();
+        } else {
+          authPanel.classList.remove('hidden');
+          consolePanel.classList.add('hidden');
+        }
+      };
+
+      const openModal = () => {
+        const modal = document.getElementById('admin-modal');
+        if (!modal) return;
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        const today = new Date().toISOString().slice(0, 10);
+        const fActDate = document.getElementById('f-act-date');
+        const fAlertDate = document.getElementById('f-alert-date');
+        if (fActDate && !fActDate.value) fActDate.value = today;
+        if (fAlertDate && !fAlertDate.value) fAlertDate.value = today;
+        setAuthState(sessionStorage.getItem(STORAGE.SESSION) === 'true');
+      };
+
+      const closeModal = () => {
+        const modal = document.getElementById('admin-modal');
+        if (!modal) return;
+        modal.classList.add('hidden');
+        document.body.style.overflow = '';
+      };
+
+      const switchTab = (tabName) => {
+        const panels = {
+          activity: document.getElementById('form-new-activity'),
+          alert: document.getElementById('form-new-alert'),
+          ops: document.getElementById('panel-ops-manage')
+        };
+        Object.values(panels).forEach((p) => p && p.classList.add('hidden'));
+        if (panels[tabName]) panels[tabName].classList.remove('hidden');
+
+        document.querySelectorAll('.admin-tab-btn').forEach((btn) => {
+          const isMatch = btn.getAttribute('data-tab') === tabName;
+          if (isMatch) {
+            btn.className =
+              tabName === 'alert'
+                ? 'admin-tab-btn px-4 py-2 rounded-xl text-sm font-bold bg-red-700 text-white cursor-pointer'
+                : 'admin-tab-btn px-4 py-2 rounded-xl text-sm font-bold bg-forest-900 text-white cursor-pointer';
+          } else {
+            btn.className = 'admin-tab-btn px-4 py-2 rounded-xl text-sm font-bold bg-slate-100 text-slate-700 cursor-pointer';
+          }
+        });
+
+        if (tabName === 'ops') renderAdminManageLists();
+      };
+
+      /* Initialisation des observateurs & écouteurs */
+      const init = () => {
+        renderAlerts();
+        renderActivities();
+
+        /* Barre de progression de lecture */
+        const progressBar = document.getElementById('scroll-progress');
+        window.addEventListener(
+          'scroll',
+          () => {
+            if (!progressBar) return;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const ratio = docHeight > 0 ? Math.min(window.scrollY / docHeight, 1) : 0;
+            progressBar.style.transform = `scaleX(${ratio})`;
+          },
+          { passive: true }
+        );
+
+        /* Menu mobile */
+        const menuToggle = document.getElementById('mobile-menu-toggle');
+        const navDrawer = document.getElementById('mobile-nav-drawer');
+        const iconOpen = document.getElementById('icon-menu-open');
+        const iconClose = document.getElementById('icon-menu-close');
+
+        const closeMobile = () => {
+          if (!navDrawer || !menuToggle) return;
+          navDrawer.classList.add('hidden');
+          menuToggle.setAttribute('aria-expanded', 'false');
+          if (iconOpen) iconOpen.classList.remove('hidden');
+          if (iconClose) iconClose.classList.add('hidden');
+        };
+
+        if (menuToggle && navDrawer) {
+          menuToggle.addEventListener('click', () => {
+            const open = navDrawer.classList.contains('hidden');
+            navDrawer.classList.toggle('hidden', !open);
+            menuToggle.setAttribute('aria-expanded', String(open));
+            if (iconOpen) iconOpen.classList.toggle('hidden', open);
+            if (iconClose) iconClose.classList.toggle('hidden', !open);
+          });
+        }
+
+        document.querySelectorAll('.mobile-link').forEach((link) => link.addEventListener('click', closeMobile));
+
+        /* Délégation des actions globales */
+        document.addEventListener('click', (e) => {
+          const actionTarget = e.target.closest('[data-action]');
+          if (actionTarget) {
+            const action = actionTarget.getAttribute('data-action');
+            if (action === 'open-admin') {
+              closeMobile();
+              openModal();
+            } else if (action === 'close-admin') {
+              closeModal();
+            } else if (action === 'logout-admin') {
+              sessionStorage.removeItem(STORAGE.SESSION);
+              setAuthState(false);
+            } else if (action === 'export-json') {
+              const payload = {
+                organization: 'The Way of Peace Charity (WPC)',
+                headquarters: 'Uvira, Sud-Kivu, RDC',
+                exportedAt: new Date().toISOString(),
+                alerts: getAlerts(),
+                activities: getActivities()
+              };
+              const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+              const url = URL.createObjectURL(blob);
+              const a = document.createElement('a');
+              a.href = url;
+              a.download = `wpc-uvira-backup-${new Date().toISOString().slice(0, 10)}.json`;
+              document.body.appendChild(a);
+              a.click();
+              document.body.removeChild(a);
+              URL.revokeObjectURL(url);
+              showToast('Sauvegarde JSON exportée avec succès.');
+            } else if (action === 'reset-defaults') {
+              saveAlerts([...SEED_ALERTS]);
+              saveActivities([...SEED_ACTIVITIES]);
+              renderAlerts();
+              renderActivities();
+              renderAdminManageLists();
+              showToast('Données initiales restaurées.');
+            } else if (action === 'update-pin') {
+              const pinInput = document.getElementById('new-admin-pin');
+              const val = pinInput ? pinInput.value.trim() : '';
+              if (val.length < 4) {
+                showToast('Le code doit contenir au moins 4 caractères.');
+                return;
+              }
+              localStorage.setItem(STORAGE.PIN, val);
+              pinInput.value = '';
+              showToast('Nouveau code d’accès Coordination enregistré.');
+            }
+          }
+
+          const tabTarget = e.target.closest('.admin-tab-btn');
+          if (tabTarget) {
+            switchTab(tabTarget.getAttribute('data-tab'));
+          }
+
+          const delAlert = e.target.closest('[data-delete-alert]');
+          if (delAlert) {
+            const id = delAlert.getAttribute('data-delete-alert');
+            saveAlerts(getAlerts().filter((item) => item.id !== id));
+            renderAlerts();
+            renderAdminManageLists();
+            showToast('Alerte supprimée.');
+          }
+
+          const delAct = e.target.closest('[data-delete-activity]');
+          if (delAct) {
+            const id = delAct.getAttribute('data-delete-activity');
+            saveActivities(getActivities().filter((item) => item.id !== id));
+            renderActivities();
+            renderAdminManageLists();
+            showToast('Activité supprimée.');
+          }
+        });
+
+        const backdrop = document.getElementById('admin-backdrop');
+        if (backdrop) backdrop.addEventListener('click', closeModal);
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') closeModal();
+        });
+
+        /* Filtres par pôle et recherche */
+        document.querySelectorAll('.pole-filter-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.filterPole = btn.getAttribute('data-filter') || 'ALL';
+            document.querySelectorAll('.pole-filter-btn').forEach((b) => {
+              b.className = 'pole-filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-forest-900 transition-all cursor-pointer';
+            });
+            btn.className = 'pole-filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-forest-900 text-white shadow-xs transition-all cursor-pointer';
+            renderActivities();
+          });
+        });
+
+        const searchInput = document.getElementById('activity-search-input');
+        if (searchInput) {
+          searchInput.addEventListener('input', (e) => {
+            state.searchQuery = e.target.value;
+            renderActivities();
+          });
+        }
+
+        /* Connexion Coordination */
+        const authForm = document.getElementById('admin-auth-form');
+        if (authForm) {
+          authForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const field = document.getElementById('admin-pin-field');
+            const err = document.getElementById('admin-auth-error');
+            if (!field) return;
+            if (field.value.trim() === getPin()) {
+              sessionStorage.setItem(STORAGE.SESSION, 'true');
+              field.value = '';
+              if (err) err.classList.add('hidden');
+              setAuthState(true);
+            } else if (err) {
+              err.textContent = 'Code d’accès invalide.';
+              err.classList.remove('hidden');
+            }
+          });
+        }
+
+        /* Publication d'activité quotidienne */
+        const actForm = document.getElementById('form-new-activity');
+        if (actForm) {
+          actForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const title = document.getElementById('f-act-title').value.trim();
+            const pole = document.getElementById('f-act-pole').value;
+            const date = document.getElementById('f-act-date').value;
+            const zone = document.getElementById('f-act-zone').value.trim();
+            const impact = document.getElementById('f-act-impact').value.trim();
+            const description = document.getElementById('f-act-desc').value.trim();
+            const urlImg = document.getElementById('f-act-url').value.trim();
+            const fileInput = document.getElementById('f-act-file');
+
+            const commitActivity = (imgData) => {
+              const items = getActivities();
+              items.unshift({
+                id: `act-${Date.now()}`,
+                title,
+                pole,
+                date,
+                zone,
+                impact,
+                description,
+                image: imgData
+              });
+              saveActivities(items);
+              renderActivities();
+              actForm.reset();
+              document.getElementById('f-act-date').value = new Date().toISOString().slice(0, 10);
+              showToast('Activité publiée dans le journal terrain.');
+            };
+
+            if (fileInput && fileInput.files && fileInput.files[0]) {
+              const reader = new FileReader();
+              reader.onload = (ev) => {
+                const img = new Image();
+                img.onload = () => {
+                  const canvas = document.createElement('canvas');
+                  const maxW = 840;
+                  const scale = img.width > maxW ? maxW / img.width : 1;
+                  canvas.width = img.width * scale;
+                  canvas.height = img.height * scale;
+                  canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+                  commitActivity(canvas.toDataURL('image/jpeg', 0.8));
+                };
+                img.onerror = () => commitActivity(urlImg);
+                img.src = ev.target.result;
+              };
+              reader.readAsDataURL(fileInput.files[0]);
+            } else {
+              commitActivity(urlImg);
+            }
+          });
+        }
+
+        /* Publication d'alerte humanitaire */
+        const alertForm = document.getElementById('form-new-alert');
+        if (alertForm) {
+          alertForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const level = document.getElementById('f-alert-level').value;
+            const zone = document.getElementById('f-alert-zone').value.trim();
+            const title = document.getElementById('f-alert-title').value.trim();
+            const date = document.getElementById('f-alert-date').value;
+            const description = document.getElementById('f-alert-desc').value.trim();
+
+            const items = getAlerts();
+            items.unshift({
+              id: `al-${Date.now()}`,
+              level,
+              zone,
+              title,
+              date,
+              description
+            });
+            saveAlerts(items);
+            renderAlerts();
+            alertForm.reset();
+            document.getElementById('f-alert-date').value = new Date().toISOString().slice(0, 10);
+            showToast('Alerte diffusée en tête de la plateforme.');
+          });
+        }
+
+        /* Import JSON */
+        const importInput = document.getElementById('import-json-input');
+        if (importInput) {
+          importInput.addEventListener('change', (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+              try {
+                const parsed = JSON.parse(ev.target.result);
+                if (Array.isArray(parsed.alerts)) saveAlerts(parsed.alerts);
+                if (Array.isArray(parsed.activities)) saveActivities(parsed.activities);
+                renderAlerts();
+                renderActivities();
+                renderAdminManageLists();
+                showToast('Sauvegarde JSON importée avec succès.');
+              } catch {
+                showToast('Erreur : fichier JSON non conforme.');
+              }
+            };
+            reader.readAsText(file);
+          });
+        }
+
+        /* Formulaire de contact */
+        const contactForm = document.getElementById('institution-contact-form');
+        const contactFeedback = document.getElementById('c-feedback');
+        if (contactForm && contactFeedback) {
+          contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('c-name').value.trim();
+            const email = document.getElementById('c-email').value.trim();
+            const subject = document.getElementById('c-subject').value;
+            const message = document.getElementById('c-message').value.trim();
+
+            if (!name || !email || !message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+              contactFeedback.className = 'p-4 rounded-2xl text-sm font-medium bg-red-50 text-red-800 border border-red-200';
+              contactFeedback.textContent = 'Veuillez renseigner votre nom, une adresse e-mail valide et votre message.';
+              contactFeedback.classList.remove('hidden');
+              return;
+            }
+
+            contactFeedback.className = 'p-4 rounded-2xl text-sm font-medium bg-forest-100 text-forest-900 border border-forest-200';
+            contactFeedback.innerHTML = `<strong>Requête transmise au Secrétariat de WPC (Uvira).</strong><br />Merci <strong>${escapeHTML(name)}</strong>. Votre message relatif à <em>${escapeHTML(subject)}</em> a été enregistré.`;
+            contactFeedback.classList.remove('hidden');
+            contactForm.reset();
+          });
+        }
+
+        /* Animations au défilement (IntersectionObserver) */
+        if ('IntersectionObserver' in window) {
+          const observer = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('is-visible');
+                  observer.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.1 }
+          );
+          document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+        } else {
+          document.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible'));
+        }
+
+        /* Compteurs animés */
+        document.querySelectorAll('.counter').forEach((el) => {
+          const target = parseFloat(el.getAttribute('data-target') || '0');
+          const decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
+          const prefix = el.getAttribute('data-prefix') || '';
+          const suffix = el.getAttribute('data-suffix') || '';
+          const duration = 1250;
+          const start = performance.now();
+
+          const tick = (now) => {
+            const p = Math.min((now - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - p, 3);
+            const val = target * eased;
+            const formatted =
+              decimals > 0
+                ? val.toFixed(decimals).replace('.', ',')
+                : Math.round(val).toLocaleString('fr-FR');
+            el.textContent = `${prefix}${formatted}${suffix}`;
+            if (p < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        });
+      };
+
+      return { init };
+    })();
+
+    document.addEventListener('DOMContentLoaded', WPCApp.init);
+  </script>
+</body>
+</html>

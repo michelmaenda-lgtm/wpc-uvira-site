@@ -1805,7 +1805,7 @@
 
     document.addEventListener('DOMContentLoaded', WPCApp.init);
   </script>
-<!-- DÉBUT BLOC ADHÉSION PROFESSIONNELLE SANS COMPTE REQUIS WPC -->
+<!-- DÉBUT BLOC ADHÉSION PROFESSIONNELLE WPC -->
 <section id="adhesion-wpc" style="max-width:780px;margin:48px auto;padding:32px;background:#ffffff;border:1px solid #d1fae5;border-radius:18px;box-shadow:0 10px 30px rgba(15,61,46,0.08);font-family:inherit;color:#111c18;">
   <div style="border-left:4px solid #16a34a;padding-left:14px;margin-bottom:22px;">
     <span style="display:inline-block;font-size:12px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#16a34a;margin-bottom:4px;">Espace Adhésion &amp; Contact Officiel</span>
@@ -1857,7 +1857,6 @@
         style="width:100%;padding:11px 14px;border:1px solid #cbd5e1;border-radius:10px;font-size:14px;box-sizing:border-box;"></textarea>
     </div>
 
-    <!-- Champ anti-spam invisible -->
     <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
 
     <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:4px;">
@@ -1865,10 +1864,10 @@
         style="padding:13px 24px;border:none;border-radius:10px;background:#0f3d2e;color:#ffffff;font-size:15px;font-weight:600;cursor:pointer;box-shadow:0 4px 12px rgba(15,61,46,0.2);">
         Envoyer ma demande directement
       </button>
-      <span style="font-size:12px;color:#6b7280;">Aucun compte requis • Transmission sécurisée à la coordination</span>
+      <span style="font-size:12px;color:#6b7280;">Aucun compte requis • Transmission sécurisée au Secrétariat</span>
     </div>
 
-    <div id="wpc-status-box" style="display:none;padding:14px 16px;border-radius:10px;font-size:14px;line-height:1.5;"></div>
+    <div id="wpc-status-box" style="display:none;padding:16px 18px;border-radius:12px;font-size:14px;line-height:1.6;"></div>
   </form>
 </section>
 
@@ -1882,20 +1881,29 @@
   form.addEventListener("submit", function (e) {
     e.preventDefault();
 
+    var nom = document.getElementById("wpc-nom").value.trim();
+    var tel = document.getElementById("wpc-tel").value.trim();
+    var lieu = document.getElementById("wpc-quartier").value.trim();
+    var objet = document.getElementById("wpc-objet").value;
+    var message = document.getElementById("wpc-message").value.trim();
+
     btn.disabled = true;
-    btn.textContent = "Transmission en cours...";
+    btn.textContent = "Envoi au Secrétariat en cours...";
     btn.style.opacity = "0.75";
     statusBox.style.display = "none";
 
+    var controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+    var timer = controller ? setTimeout(function () { controller.abort(); }, 15000) : null;
+
     var payload = {
-      _subject: "Nouvelle démarche sur le site WPC — " + document.getElementById("wpc-nom").value.trim(),
+      _subject: "Nouvelle démarche sur le site WPC — " + nom,
       _template: "table",
       _captcha: "false",
-      Nom_Complet: document.getElementById("wpc-nom").value.trim(),
-      Telephone: document.getElementById("wpc-tel").value.trim(),
-      Localite: document.getElementById("wpc-quartier").value.trim(),
-      Objet: document.getElementById("wpc-objet").value,
-      Message: document.getElementById("wpc-message").value.trim()
+      Nom_Complet: nom,
+      Telephone: tel,
+      Localite: lieu,
+      Objet: objet,
+      Message: message
     };
 
     fetch(ENDPOINT, {
@@ -1904,34 +1912,35 @@
         "Content-Type": "application/json",
         "Accept": "application/json"
       },
-      body: JSON.stringify(payload)
+      body: JSON.stringify(payload),
+      signal: controller ? controller.signal : undefined
     })
       .then(function (response) {
-        if (!response.ok) throw new Error("Erreur réseau");
+        if (!response.ok) throw new Error("Erreur HTTP");
         return response.json();
       })
       .then(function () {
         statusBox.style.display = "block";
         statusBox.style.background = "#ecfdf5";
-        statusBox.style.border = "1px solid #a7f3d0";
+        statusBox.style.border = "1px solid #16a34a";
         statusBox.style.color = "#065f46";
         statusBox.innerHTML =
-          "<strong>Demande transmise avec succès !</strong><br>Merci " +
-          payload.Nom_Complet +
-          ". Votre message a bien été reçu par la Coordination de The Way of Peace Charity (WPC). Nous vous recontacterons au <strong>" +
-          payload.Telephone +
-          "</strong>.";
+          "<strong>✅ Demande souscrite et envoyée au Secrétariat !</strong><br>" +
+          "Merci <strong>" + nom + "</strong>. Votre demande d'adhésion / message a bien été transmise au Secrétariat de <strong>The Way of Peace Charity (WPC)</strong>. Nous vous recontacterons très prochainement au <strong>" + tel + "</strong>.";
         form.reset();
+        statusBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
       })
       .catch(function () {
         statusBox.style.display = "block";
         statusBox.style.background = "#fef2f2";
-        statusBox.style.border = "1px solid #fecaca";
+        statusBox.style.border = "1px solid #dc2626";
         statusBox.style.color = "#991b1b";
         statusBox.innerHTML =
-          "L'envoi automatique a été interrompu par le réseau. Vous pouvez également nous joindre directement par téléphone ou SMS au <strong>+243 993 474 223</strong>.";
+          "<strong>⚠️ La connexion internet est instable.</strong><br>" +
+          "Veuillez vérifier votre réseau et réessayer, ou contacter directement le Secrétariat par appel / SMS au <strong>+243 993 474 223</strong>.";
       })
       .finally(function () {
+        if (timer) clearTimeout(timer);
         btn.disabled = false;
         btn.textContent = "Envoyer ma demande directement";
         btn.style.opacity = "1";
@@ -1939,7 +1948,7 @@
   });
 })();
 </script>
-<!-- FIN BLOC ADHÉSION PROFESSIONNELLE SANS COMPTE REQUIS WPC -->
+<!-- FIN BLOC ADHÉSION PROFESSIONNELLE WPC -->
 
 </body>
 </html>

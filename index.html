@@ -1805,5 +1805,115 @@
 
     document.addEventListener('DOMContentLoaded', WPCApp.init);
   </script>
+<!-- DÉBUT BLOC ADHÉSION & CONTACT DIRECT WPC -->
+<section id="adhesion-wpc" style="max-width:780px;margin:40px auto;padding:24px;background:#ffffff;border:1px solid #d1fae5;border-radius:16px;box-shadow:0 4px 16px rgba(0,0,0,0.06);font-family:inherit;color:#111c18;">
+  <h2 style="margin:0 0 8px;font-size:24px;color:#0f3d2e;">Demande d'adhésion &amp; Message — The Way of Peace Charity (WPC)</h2>
+  <p style="margin:0 0 20px;font-size:14px;line-height:1.5;color:#374151;">
+    Remplissez ce formulaire pour transmettre directement votre demande d'adhésion ou votre message à la coordination de WPC (Uvira, Sud-Kivu).
+  </p>
+
+  <form id="form-wpc-direct" style="display:grid;gap:14px;">
+    <div>
+      <label for="wpc-nom" style="display:block;font-size:14px;font-weight:600;margin-bottom:6px;">Nom complet *</label>
+      <input id="wpc-nom" type="text" required placeholder="Votre nom complet" style="width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;box-sizing:border-box;" />
+    </div>
+
+    <div>
+      <label for="wpc-tel" style="display:block;font-size:14px;font-weight:600;margin-bottom:6px;">Numéro WhatsApp / Téléphone *</label>
+      <input id="wpc-tel" type="tel" required placeholder="+243..." style="width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;box-sizing:border-box;" />
+    </div>
+
+    <div>
+      <label for="wpc-quartier" style="display:block;font-size:14px;font-weight:600;margin-bottom:6px;">Quartier / Zone / Localité *</label>
+      <input id="wpc-quartier" type="text" required placeholder="Ex. Kasenga, Uvira" style="width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;box-sizing:border-box;" />
+    </div>
+
+    <div>
+      <label for="wpc-type" style="display:block;font-size:14px;font-weight:600;margin-bottom:6px;">Objet de la démarche</label>
+      <select id="wpc-type" style="width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;background:#fff;box-sizing:border-box;">
+        <option value="Demande d'adhésion (Membre / Volontaire)">Demande d'adhésion (Membre / Volontaire)</option>
+        <option value="Jardin de la Paix (Agroécologie)">Jardin de la Paix (Agroécologie)</option>
+        <option value="Protection, Plaidoyer &amp; MHPSS/SEL">Protection, Plaidoyer &amp; MHPSS/SEL</option>
+        <option value="WASH &amp; Logistique">WASH &amp; Logistique</option>
+        <option value="Message / Partenariat">Message / Partenariat</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="wpc-message" style="display:block;font-size:14px;font-weight:600;margin-bottom:6px;">Motivation ou message *</label>
+      <textarea id="wpc-message" rows="4" required placeholder="Écrivez ici votre demande d'adhésion ou votre message..." style="width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;box-sizing:border-box;"></textarea>
+    </div>
+
+    <div id="wpc-alerte" style="display:none;padding:10px 12px;border-radius:8px;background:#fef2f2;color:#b91c1c;font-size:13px;"></div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:4px;">
+      <button type="button" id="wpc-btn-wa" style="padding:12px 18px;border:none;border-radius:8px;background:#16a34a;color:#ffffff;font-size:14px;font-weight:600;cursor:pointer;">
+        Envoyer sur WhatsApp (+243993474223)
+      </button>
+      <button type="button" id="wpc-btn-mail" style="padding:12px 18px;border:none;border-radius:8px;background:#0f3d2e;color:#ffffff;font-size:14px;font-weight:600;cursor:pointer;">
+        Envoyer par E-mail
+      </button>
+    </div>
+  </form>
+</section>
+
+<script>
+(function () {
+  var WPC_WHATSAPP = "243993474223";
+  var WPC_EMAIL = "thewayofpeacecharitywpc@gmail.com";
+
+  function lireChamps() {
+    var nom = document.getElementById("wpc-nom").value.trim();
+    var tel = document.getElementById("wpc-tel").value.trim();
+    var quartier = document.getElementById("wpc-quartier").value.trim();
+    var typeDemande = document.getElementById("wpc-type").value;
+    var message = document.getElementById("wpc-message").value.trim();
+    var alerte = document.getElementById("wpc-alerte");
+
+    if (!nom || !tel || !quartier || !message) {
+      alerte.textContent = "Merci de renseigner votre nom, votre numéro, votre localité et votre message.";
+      alerte.style.display = "block";
+      return null;
+    }
+
+    alerte.style.display = "none";
+    return {
+      nom: nom,
+      tel: tel,
+      quartier: quartier,
+      typeDemande: typeDemande,
+      message: message
+    };
+  }
+
+  function composerTexte(d) {
+    return [
+      "THE WAY OF PEACE CHARITY (WPC) - NOUVELLE DEMANDE",
+      "Objet : " + d.typeDemande,
+      "Nom complet : " + d.nom,
+      "Telephone / WhatsApp : " + d.tel,
+      "Localite : " + d.quartier,
+      "Message : " + d.message
+    ].join("\n");
+  }
+
+  document.getElementById("wpc-btn-wa").addEventListener("click", function () {
+    var d = lireChamps();
+    if (!d) return;
+    var lienWa = "https://wa.me/" + WPC_WHATSAPP + "?text=" + encodeURIComponent(composerTexte(d));
+    window.open(lienWa, "_blank", "noopener,noreferrer");
+  });
+
+  document.getElementById("wpc-btn-mail").addEventListener("click", function () {
+    var d = lireChamps();
+    if (!d) return;
+    var sujet = encodeURIComponent("[WPC] " + d.typeDemande + " - " + d.nom);
+    var corps = encodeURIComponent(composerTexte(d));
+    window.location.href = "mailto:" + WPC_EMAIL + "?subject=" + sujet + "&body=" + corps;
+  });
+})();
+</script>
+<!-- FIN BLOC ADHÉSION & CONTACT DIRECT WPC -->
+
 </body>
 </html>

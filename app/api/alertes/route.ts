@@ -50,6 +50,12 @@ export async function GET(req: Request) {
 
 export async function POST(req: Request) {
   const body = await req.json();
+
+  const codeAttendu = (process.env.ALERTES_ACCESS_CODE || "kamin123").trim().toLowerCase();
+  const codeFourni = String(body?.codeAcces ?? "").trim().toLowerCase();
+  if (codeFourni !== codeAttendu) {
+    return NextResponse.json({ ok: false, error: "Code d'accès invalide." }, { status: 401 });
+  }
   const items: AlerteInput[] = Array.isArray(body?.alertes) ? body.alertes : [body];
 
   let inserees = 0;

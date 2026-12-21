@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 
 type Point = { index: number; dateActuelle: string; datePassee: string; actuel: number; passe: number };
 type Loc = { label: string; actuel: number; passe: number; delta: number };
+type Repartition = { label: string; count: number };
 type Stats = {
   ok: boolean;
   fenetreJours: number;
@@ -17,6 +18,10 @@ type Stats = {
     critiquesPasse: number;
     deltaCritiques: number;
     historiquesActuel: number;
+  };
+  ventilation?: {
+    parUrgence: Repartition[];
+    parStatut: Repartition[];
   };
   serieComparaison: Point[];
   localites: Loc[];
@@ -72,6 +77,8 @@ export default function TableauTendancesAlertes({ refreshKey = 0 }: { refreshKey
   const localitesFiltre = Array.from(new Set(["TOUTES", ...(data?.localitesDisponibles ?? [])]));
   const maxLoc = Math.max(...(data?.localites.flatMap((l) => [l.actuel, l.passe]) ?? [1]), 1);
   const libelleScope = localite === "TOUTES" ? "Aperçu général · Toutes les localités" : `Localité · ${localite}`;
+  const parUrgence = data?.ventilation?.parUrgence ?? [];
+  const parStatut = data?.ventilation?.parStatut ?? [];
 
   return (
     <section className="wpc-atelier">
@@ -128,6 +135,36 @@ export default function TableauTendancesAlertes({ refreshKey = 0 }: { refreshKey
               )}
             </div>
           </div>
+          <div className="wpc-grid wpc-sub">
+            <div className="box">
+              <h3>Répartition par urgence</h3>
+              {parUrgence.length === 0 ? (
+                <p className="wpc-etat">Aucune alerte sur la période.</p>
+              ) : (
+                <div className="pills">
+                  {parUrgence.map((item) => (
+                    <span key={item.label} className="pill">
+                      {item.label} <strong>{item.count}</strong>
+                    </span>
+                  ))}
+                </div>
+              )}
+            </div>
+            <div className="box">
+              <h3>Répartition par statut</h3>
+              {parStatut.length === 0 ? (
+                <p className="wpc-etat">Aucune alerte sur la période.</p>
+              ) : (
+                <div className="pills">
+                  {parStatut.map((item) => (
+                    <span key={item.label} className="pill">
+                      {item.label} <strong>{item.count}</strong>
+                    </span>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
         </>
       )}
 
@@ -150,12 +187,15 @@ export default function TableauTendancesAlertes({ refreshKey = 0 }: { refreshKey
         .kpi strong { font-size: 26px; display: block; }
         .kpi small { font-size: 12px; color: #475569; }
         .wpc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+        .wpc-sub { margin-top: 12px; }
         .box { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px; }
         .box h3 { margin: 0 0 10px; font-size: 14px; }
         .wpc-svg { width: 100%; height: auto; }
         .loc { margin-bottom: 10px; }
         .loc div { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 4px; }
         .loc i { display: block; height: 6px; border-radius: 999px; background: #1d4ed8; }
+        .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+        .pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; background: #f1f5f9; border: 1px solid #cbd5e1; font-size: 12px; color: #0f172a; }
         @media print { .no-print { display: none !important; } .wpc-atelier { margin: 0; max-width: 100%; } }
       `}</style>
     </section>

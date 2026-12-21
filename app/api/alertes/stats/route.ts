@@ -51,6 +51,7 @@ export async function GET(req: Request) {
         localite: true,
         typeAlerte: true,
         niveauUrgence: true,
+        statut: true,
         estHistorique: true,
       },
     });
@@ -99,6 +100,20 @@ export async function GET(req: Request) {
       .sort((a, b) => b.actuel + b.passe - (a.actuel + a.passe))
       .slice(0, 6);
 
+    const compterRepartition = (
+      items: typeof actuelles,
+      pick: (a: (typeof actuelles)[number]) => string | null | undefined,
+    ) => {
+      const counts = new Map<string, number>();
+      for (const item of items) {
+        const cle = (pick(item) || "Non renseigné").trim() || "Non renseigné";
+        counts.set(cle, (counts.get(cle) ?? 0) + 1);
+      }
+      return Array.from(counts.entries())
+        .map(([label, count]) => ({ label, count }))
+        .sort((a, b) => b.count - a.count);
+    };
+
     return NextResponse.json({
       ok: true,
       fenetreJours: jours,
@@ -114,6 +129,10 @@ export async function GET(req: Request) {
         critiquesPasse,
         deltaCritiques: critiquesActuel - critiquesPasse,
         historiquesActuel: actuelles.filter((a) => a.estHistorique).length,
+      },
+      ventilation: {
+        parUrgence: compterRepartition(actuelles, (a) => a.niveauUrgence),
+        parStatut: compterRepartition(actuelles, (a) => a.statut),
       },
       serieComparaison,
       localites,

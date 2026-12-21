@@ -1,3 +1,4 @@
+import { CATEGORIES_ALERTE, LOCALITES_KIVU, TYPES_ALERTE } from "@/lib/alertes-options";
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import {
@@ -47,6 +48,10 @@ export async function GET(req: Request) {
 
   return NextResponse.json({ stats, data: alertes });
 }
+
+const isValidLocalite = (v: string) => (LOCALITES_KIVU as readonly string[]).includes(v);
+const isValidCategorie = (v: string) => (CATEGORIES_ALERTE as readonly string[]).includes(v);
+const isValidType = (v: string) => (TYPES_ALERTE as readonly string[]).includes(v);
 
 export async function POST(req: Request) {
   const body = await req.json();

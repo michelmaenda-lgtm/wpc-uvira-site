@@ -1,3 +1,4 @@
+import { AlertesSelectFields } from "@/components/AlertesSelectFields";
 "use client";
 
 import { useState, type FormEvent } from "react";
@@ -18,7 +19,9 @@ export default function FormulaireAlerte({ onSuccess }: { onSuccess?: () => void
     new Date().toISOString().slice(0, 10)
   );
   const [localite, setLocalite] = useState("");
-  const [typeAlerte, setTypeAlerte] = useState("");
+  const [typeAlerte,
+          categorieAlerte, setTypeAlerte] = useState("");
+  const [categorieAlerte, setCategorieAlerte] = useState("");
   const [niveauUrgence, setNiveauUrgence] = useState("MOYEN");
   const [source, setSource] = useState("Bureau / Terrain WPC");
   const [description, setDescription] = useState("");
@@ -152,30 +155,17 @@ export default function FormulaireAlerte({ onSuccess }: { onSuccess?: () => void
               onChange={(e) => setLocalite(e.target.value)}
               className="mt-1 w-full border border-neutral-400 bg-white px-3 py-2 text-sm text-neutral-900"
             />
-            <datalist id="liste-localites">
-              {LOCALITES_SUGGEREES.map((loc) => (
-                <option key={loc} value={loc} />
-              ))}
-            </datalist>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <div>
-            <label htmlFor="typeAlerte" className="block text-sm font-medium text-neutral-800">
-              Type d&apos;alerte *
-            </label>
-            <input
-              id="typeAlerte"
-              name="typeAlerte"
-              type="text"
-              required
-              placeholder="Ex. Eau, Sécurité, Santé"
-              value={typeAlerte}
-              onChange={(e) => setTypeAlerte(e.target.value)}
-              className="mt-1 w-full border border-neutral-400 bg-white px-3 py-2 text-sm text-neutral-900"
-            />
-          </div>
+            <AlertesSelectFields
+            localite={localite}
+            categorieAlerte={categorieAlerte}
+            typeAlerte={typeAlerte}
+            onChange={(field, value) => {
+              if (field === "localite") setLocalite(value);
+              if (field === "categorieAlerte") setCategorieAlerte(value);
+              if (field === "typeAlerte") setTypeAlerte(value);
+            }}
+            disabled={chargement}
+          />
 
           <div>
             <label htmlFor="niveauUrgence" className="block text-sm font-medium text-neutral-800">

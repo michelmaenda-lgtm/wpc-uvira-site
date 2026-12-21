@@ -66,7 +66,7 @@ export default function TableauTendancesAlertes({ refreshKey = 0 }: { refreshKey
       {data && (
         <>
           <div className="wpc-kpis">
-            <div className="kpi c"><span>Actuel ({data.fenetreJours} j)</span><strong>{data.kpis.totalActuel}</strong><small>{data.kpis.deltaTotalPct ?? "Nouveau"}% vs passé</small></div>
+            <div className="kpi c"><span>Actuel ({data.fenetreJours} j)</span><strong>{data.kpis.totalActuel}</strong><small>{data.kpis.deltaTotalPct === null ? "Nouveau" : `${data.kpis.deltaTotalPct}%`} vs passé</small></div>
             <div className="kpi a"><span>Passé</span><strong>{data.kpis.totalPasse}</strong><small>Référence</small></div>
             <div className="kpi r"><span>Critiques</span><strong>{data.kpis.critiquesActuel}</strong><small>Écart {data.kpis.deltaCritiques}</small></div>
             <div className="kpi e"><span>Historiques</span><strong>{data.kpis.historiquesActuel}</strong><small>Vérifiés</small></div>

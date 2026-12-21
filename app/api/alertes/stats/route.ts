@@ -42,7 +42,7 @@ export async function GET(req: Request) {
         localite: true,
         typeAlerte: true,
         niveauUrgence: true,
-        historique: true,
+        estHistorique: true,
       },
     });
 
@@ -102,7 +102,7 @@ export async function GET(req: Request) {
         critiquesActuel,
         critiquesPasse,
         deltaCritiques: critiquesActuel - critiquesPasse,
-        historiquesActuel: actuelles.filter((a) => a.historique).length,
+        historiquesActuel: actuelles.filter((a) => a.estHistorique).length,
       },
       serieComparaison,
       localites,

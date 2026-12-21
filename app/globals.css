@@ -1,0 +1,159 @@
+:root {
+  --wpc-forest: #0f3d2e;
+  --wpc-forest-dark: #0a291f;
+  --wpc-gold: #c99a2e;
+  --wpc-cream: #f8faf8;
+  --wpc-border: #d1fae5;
+  --wpc-text: #111c18;
+  --wpc-muted: #4b5563;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--wpc-cream);
+  color: var(--wpc-text);
+  line-height: 1.5;
+}
+
+.wpc-header {
+  background: var(--wpc-forest);
+  color: #fff;
+  padding: 14px 20px;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  box-shadow: 0 2px 12px rgba(15, 61, 46, 0.15);
+}
+.wpc-header-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.wpc-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+.wpc-brand-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(201, 154, 46, 0.5);
+  display: grid;
+  place-items: center;
+  color: #f5d073;
+  font-size: 0.9rem;
+}
+.wpc-nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.wpc-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+.wpc-btn-gold {
+  background: var(--wpc-gold);
+  color: #111c18;
+}
+.wpc-btn-outline {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.28);
+}
+.wpc-btn-forest {
+  background: var(--wpc-forest);
+  color: #fff;
+}
+
+.wpc-container { max-width: 1080px; margin: 0 auto; padding: 28px 20px; }
+.wpc-hero {
+  background: linear-gradient(135deg, #0f3d2e 0%, #165540 100%);
+  color: #fff;
+  border-radius: 20px;
+  padding: 36px 28px;
+  margin-bottom: 28px;
+}
+.wpc-badge-direct {
+  display: inline-block;
+  background: rgba(245, 208, 115, 0.2);
+  color: #f5d073;
+  border: 1px solid rgba(245, 208, 115, 0.45);
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.wpc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px;
+  margin: 20px 0 32px;
+}
+.wpc-card {
+  background: #fff;
+  border: 1px solid var(--wpc-border);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 6px 20px rgba(15, 61, 46, 0.05);
+}
+.wpc-card h3 { margin: 0 0 8px; color: var(--wpc-forest); font-size: 1.05rem; }
+.wpc-card p { margin: 0; color: var(--wpc-muted); font-size: 0.92rem; }
+
+.wpc-form-box {
+  background: #fff;
+  border: 1px solid var(--wpc-border);
+  border-radius: 18px;
+  padding: 28px;
+  box-shadow: 0 10px 30px rgba(15, 61, 46, 0.08);
+  max-width: 780px;
+  margin: 0 auto 32px;
+}
+.wpc-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+.wpc-field label { font-size: 0.9rem; font-weight: 600; color: var(--wpc-forest); }
+.wpc-field input, .wpc-field select, .wpc-field textarea {
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-family: inherit;
+}
+
+.wpc-footer {
+  border-top: 1px solid var(--wpc-border);
+  text-align: center;
+  padding: 20px;
+  color: var(--wpc-muted);
+  font-size: 0.85rem;
+}
+
+@media print {
+  .no-print, .wpc-header, .wpc-footer { display: none !important; }
+  body { background: #fff !important; color: #000 !important; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

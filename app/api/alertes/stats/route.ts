@@ -7,103 +7,109 @@ function deltaPct(actuel: number, precedent: number): number | null {
 }
 
 export async function GET(req: Request) {
-  const { searchParams } = new URL(req.url);
-  const jours = Math.max(7, Math.min(180, Number(searchParams.get("jours") || "30") || 30));
-  const typeFiltre = (searchParams.get("type") || "").trim();
+  try {
+    const { searchParams } = new URL(req.url);
+    const jours = Math.max(7, Math.min(180, Number(searchParams.get("jours") || "30") || 30));
+    const typeFiltre = (searchParams.get("type") || "").trim();
 
-  const now = new Date();
-  const debutActuel = new Date(now);
-  debutActuel.setDate(debutActuel.getDate() - jours);
+    const now = new Date();
+    const debutActuel = new Date(now);
+    debutActuel.setDate(debutActuel.getDate() - jours);
 
-  const debutPrecedent = new Date(debutActuel);
-  debutPrecedent.setDate(debutPrecedent.getDate() - jours);
+    const debutPrecedent = new Date(debutActuel);
+    debutPrecedent.setDate(debutPrecedent.getDate() - jours);
 
-  const typesRows = await prisma.alerte.findMany({
-    select: { typeAlerte: true },
-    distinct: ["typeAlerte"],
-  });
+    const typesRows = await prisma.alerte.findMany({
+      select: { typeAlerte: true },
+      distinct: ["typeAlerte"],
+    });
 
-  const typesDisponibles = typesRows
-    .map((t) => (t.typeAlerte || "").trim())
-    .filter(Boolean)
-    .sort((a, b) => a.localeCompare(b, "fr"));
+    const typesDisponibles = typesRows
+      .map((t) => (t.typeAlerte || "").trim())
+      .filter(Boolean)
+      .sort((a, b) => a.localeCompare(b, "fr"));
 
-  const alertes = await prisma.alerte.findMany({
-    where: {
-      dateAlerte: { gte: debutPrecedent },
-      ...(typeFiltre && typeFiltre !== "TOUS"
-        ? { typeAlerte: { equals: typeFiltre, mode: "insensitive" } }
-        : {}),
-    },
-    orderBy: { dateAlerte: "asc" },
-    select: {
-      dateAlerte: true,
-      localite: true,
-      typeAlerte: true,
-      niveauUrgence: true,
-      historique: true,
-    },
-  });
+    const alertes = await prisma.alerte.findMany({
+      where: {
+        dateAlerte: { gte: debutPrecedent },
+        ...(typeFiltre && typeFiltre !== "TOUS"
+          ? { typeAlerte: { equals: typeFiltre, mode: "insensitive" } }
+          : {}),
+      },
+      orderBy: { dateAlerte: "asc" },
+      select: {
+        dateAlerte: true,
+        localite: true,
+        typeAlerte: true,
+        niveauUrgence: true,
+        historique: true,
+      },
+    });
 
-  const actuelles = alertes.filter((a) => a.dateAlerte >= debutActuel);
-  const passees = alertes.filter((a) => a.dateAlerte < debutActuel);
+    const actuelles = alertes.filter((a) => a.dateAlerte >= debutActuel);
+    const passees = alertes.filter((a) => a.dateAlerte < debutActuel);
 
-  const critiquesActuel = actuelles.filter((a) => a.niveauUrgence === "CRITIQUE").length;
-  const critiquesPasse = passees.filter((a) => a.niveauUrgence === "CRITIQUE").length;
+    const critiquesActuel = actuelles.filter((a) => a.niveauUrgence === "CRITIQUE").length;
+    const critiquesPasse = passees.filter((a) => a.niveauUrgence === "CRITIQUE").length;
 
-  const serieComparaison = Array.from({ length: jours }, (_, i) => {
-    const dAct = new Date(debutActuel);
-    dAct.setDate(dAct.getDate() + i + 1);
-    const kAct = dAct.toISOString().slice(0, 10);
+    const serieComparaison = Array.from({ length: jours }, (_, i) => {
+      const dAct = new Date(debutActuel);
+      dAct.setDate(dAct.getDate() + i + 1);
+      const kAct = dAct.toISOString().slice(0, 10);
 
-    const dPas = new Date(debutPrecedent);
-    dPas.setDate(dPas.getDate() + i + 1);
-    const kPas = dPas.toISOString().slice(0, 10);
+      const dPas = new Date(debutPrecedent);
+      dPas.setDate(dPas.getDate() + i + 1);
+      const kPas = dPas.toISOString().slice(0, 10);
 
-    return {
-      index: i + 1,
-      dateActuelle: kAct,
-      datePassee: kPas,
-      actuel: actuelles.filter((a) => a.dateAlerte.toISOString().slice(0, 10) === kAct).length,
-      passe: passees.filter((a) => a.dateAlerte.toISOString().slice(0, 10) === kPas).length,
-    };
-  });
+      return {
+        index: i + 1,
+        dateActuelle: kAct,
+        datePassee: kPas,
+        actuel: actuelles.filter((a) => a.dateAlerte.toISOString().slice(0, 10) === kAct).length,
+        passe: passees.filter((a) => a.dateAlerte.toISOString().slice(0, 10) === kPas).length,
+      };
+    });
 
-  const mapAct = new Map<string, number>();
-  const mapPas = new Map<string, number>();
-  for (const a of actuelles) {
-    const k = (a.localite || "Non précisée").trim();
-    mapAct.set(k, (mapAct.get(k) ?? 0) + 1);
+    const mapAct = new Map<string, number>();
+    const mapPas = new Map<string, number>();
+    for (const a of actuelles) {
+      const k = (a.localite || "Non précisée").trim();
+      mapAct.set(k, (mapAct.get(k) ?? 0) + 1);
+    }
+    for (const a of passees) {
+      const k = (a.localite || "Non précisée").trim();
+      mapPas.set(k, (mapPas.get(k) ?? 0) + 1);
+    }
+
+    const localites = Array.from(new Set([...mapAct.keys(), ...mapPas.keys()]))
+      .map((label) => {
+        const actuel = mapAct.get(label) ?? 0;
+        const passe = mapPas.get(label) ?? 0;
+        return { label, actuel, passe, delta: actuel - passe };
+      })
+      .sort((a, b) => b.actuel + b.passe - (a.actuel + a.passe))
+      .slice(0, 6);
+
+    return NextResponse.json({
+      ok: true,
+      fenetreJours: jours,
+      typeActif: typeFiltre || "TOUS",
+      typesDisponibles,
+      kpis: {
+        totalActuel: actuelles.length,
+        totalPasse: passees.length,
+        deltaTotalPct: deltaPct(actuelles.length, passees.length),
+        critiquesActuel,
+        critiquesPasse,
+        deltaCritiques: critiquesActuel - critiquesPasse,
+        historiquesActuel: actuelles.filter((a) => a.historique).length,
+      },
+      serieComparaison,
+      localites,
+    });
+  } catch (err) {
+    const message = err instanceof Error ? err.message : "Erreur interne";
+    console.error("[/api/alertes/stats]", err);
+    return NextResponse.json({ ok: false, error: message }, { status: 500 });
   }
-  for (const a of passees) {
-    const k = (a.localite || "Non précisée").trim();
-    mapPas.set(k, (mapPas.get(k) ?? 0) + 1);
-  }
-
-  const localites = Array.from(new Set([...mapAct.keys(), ...mapPas.keys()]))
-    .map((label) => {
-      const actuel = mapAct.get(label) ?? 0;
-      const passe = mapPas.get(label) ?? 0;
-      return { label, actuel, passe, delta: actuel - passe };
-    })
-    .sort((a, b) => b.actuel + b.passe - (a.actuel + a.passe))
-    .slice(0, 6);
-
-  return NextResponse.json({
-    ok: true,
-    fenetreJours: jours,
-    typeActif: typeFiltre || "TOUS",
-    typesDisponibles,
-    kpis: {
-      totalActuel: actuelles.length,
-      totalPasse: passees.length,
-      deltaTotalPct: deltaPct(actuelles.length, passees.length),
-      critiquesActuel,
-      critiquesPasse,
-      deltaCritiques: critiquesActuel - critiquesPasse,
-      historiquesActuel: actuelles.filter((a) => a.historique).length,
-    },
-    serieComparaison,
-    localites,
-  });
 }

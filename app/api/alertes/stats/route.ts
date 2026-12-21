@@ -11,6 +11,7 @@ export async function GET(req: Request) {
     const { searchParams } = new URL(req.url);
     const jours = Math.max(7, Math.min(180, Number(searchParams.get("jours") || "30") || 30));
     const typeFiltre = (searchParams.get("type") || "").trim();
+    const localiteFiltre = (searchParams.get("localite") || "").trim();
 
     const now = new Date();
     const debutActuel = new Date(now);
@@ -19,13 +20,18 @@ export async function GET(req: Request) {
     const debutPrecedent = new Date(debutActuel);
     debutPrecedent.setDate(debutPrecedent.getDate() - jours);
 
-    const typesRows = await prisma.alerte.findMany({
-      select: { typeAlerte: true },
-      distinct: ["typeAlerte"],
-    });
+    const [typesRows, localitesRows] = await Promise.all([
+      prisma.alerte.findMany({ select: { typeAlerte: true }, distinct: ["typeAlerte"] }),
+      prisma.alerte.findMany({ select: { localite: true }, distinct: ["localite"] }),
+    ]);
 
     const typesDisponibles = typesRows
       .map((t) => (t.typeAlerte || "").trim())
+      .filter(Boolean)
+      .sort((a, b) => a.localeCompare(b, "fr"));
+
+    const localitesDisponibles = localitesRows
+      .map((l) => (l.localite || "").trim())
       .filter(Boolean)
       .sort((a, b) => a.localeCompare(b, "fr"));
 
@@ -34,6 +40,9 @@ export async function GET(req: Request) {
         dateAlerte: { gte: debutPrecedent },
         ...(typeFiltre && typeFiltre !== "TOUS"
           ? { typeAlerte: { equals: typeFiltre, mode: "insensitive" } }
+          : {}),
+        ...(localiteFiltre && localiteFiltre !== "TOUTES"
+          ? { localite: { equals: localiteFiltre, mode: "insensitive" } }
           : {}),
       },
       orderBy: { dateAlerte: "asc" },
@@ -94,7 +103,9 @@ export async function GET(req: Request) {
       ok: true,
       fenetreJours: jours,
       typeActif: typeFiltre || "TOUS",
+      localiteActive: localiteFiltre || "TOUTES",
       typesDisponibles,
+      localitesDisponibles,
       kpis: {
         totalActuel: actuelles.length,
         totalPasse: passees.length,

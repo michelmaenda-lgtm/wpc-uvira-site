@@ -20,6 +20,7 @@ export default function FormulaireAlerte({ onSuccess }: { onSuccess?: () => void
   );
   const [localite, setLocalite] = useState("");
   const [typeAlerte,
+          categorieAlerte,
           categorieAlerte, setTypeAlerte] = useState("");
   const [categorieAlerte, setCategorieAlerte] = useState("");
   const [niveauUrgence, setNiveauUrgence] = useState("MOYEN");
@@ -151,7 +152,8 @@ export default function FormulaireAlerte({ onSuccess }: { onSuccess?: () => void
             onChange={(field, value) => {
               if (field === "localite") setLocalite(value);
               if (field === "categorieAlerte") setCategorieAlerte(value);
-              if (field === "typeAlerte") setTypeAlerte(value);
+              if (field === "categorieAlerte") setCategorieAlerte(value);
+                if (field === "typeAlerte") setTypeAlerte(value);
             }}
             disabled={chargement}
           />

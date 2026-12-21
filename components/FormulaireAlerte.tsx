@@ -12,7 +12,7 @@ const LOCALITES_SUGGEREES = [
   "Fizi",
 ];
 
-export default function FormulaireAlerte() {
+export default function FormulaireAlerte({ onSuccess }: { onSuccess?: () => void }) {
   const [codeAcces, setCodeAcces] = useState("");
   const [dateAlerte, setDateAlerte] = useState(() =>
     new Date().toISOString().slice(0, 10)
@@ -34,6 +34,7 @@ export default function FormulaireAlerte() {
     e.preventDefault();
     setChargement(true);
     setMessage(null);
+      onSuccess?.();
 
     try {
       const res = await fetch("/api/alertes", {

@@ -17,3 +17,18 @@ model DemandeAdhesion {
   statut     String   @default("EN_ATTENTE")
   createdAt  DateTime @default(now())
 }
+model Alerte {
+  id            Int      @id @default(autoincrement())
+  reference     String   @unique
+  empreinte     String   @unique
+  dateAlerte    DateTime
+  localite      String
+  typeAlerte    String
+  niveauUrgence String   // FAIBLE | MOYEN | ELEVE | CRITIQUE
+  source        String
+  description   String
+  statut        String   @default("BRUTE") // BRUTE | VERIFIEE | CLOTUREE
+  estHistorique Boolean  @default(false)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+} 

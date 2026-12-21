@@ -144,17 +144,6 @@ export default function FormulaireAlerte({ onSuccess }: { onSuccess?: () => void
             <label htmlFor="localite" className="block text-sm font-medium text-neutral-800">
               Localité *
             </label>
-            <input
-              id="localite"
-              name="localite"
-              type="text"
-              required
-              list="liste-localites"
-              placeholder="Ex. Uvira, Kasenga..."
-              value={localite}
-              onChange={(e) => setLocalite(e.target.value)}
-              className="mt-1 w-full border border-neutral-400 bg-white px-3 py-2 text-sm text-neutral-900"
-            />
             <AlertesSelectFields
             localite={localite}
             categorieAlerte={categorieAlerte}

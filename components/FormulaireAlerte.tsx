@@ -1,6 +1,6 @@
-import { AlertesSelectFields } from "@/components/AlertesSelectFields";
 "use client";
 
+import { AlertesSelectFields } from "@/components/AlertesSelectFields";
 import { useState, type FormEvent } from "react";
 
 const LOCALITES_SUGGEREES = [
@@ -19,9 +19,7 @@ export default function FormulaireAlerte({ onSuccess }: { onSuccess?: () => void
     new Date().toISOString().slice(0, 10)
   );
   const [localite, setLocalite] = useState("");
-  const [typeAlerte,
-          categorieAlerte,
-          categorieAlerte, setTypeAlerte] = useState("");
+  const [typeAlerte, setTypeAlerte] = useState("");
   const [categorieAlerte, setCategorieAlerte] = useState("");
   const [niveauUrgence, setNiveauUrgence] = useState("MOYEN");
   const [source, setSource] = useState("Bureau / Terrain WPC");
@@ -152,7 +150,6 @@ export default function FormulaireAlerte({ onSuccess }: { onSuccess?: () => void
             onChange={(field, value) => {
               if (field === "localite") setLocalite(value);
               if (field === "categorieAlerte") setCategorieAlerte(value);
-              if (field === "categorieAlerte") setCategorieAlerte(value);
                 if (field === "typeAlerte") setTypeAlerte(value);
             }}
             disabled={chargement}
@@ -242,6 +239,7 @@ export default function FormulaireAlerte({ onSuccess }: { onSuccess?: () => void
             Exporter CSV (bureau)
           </a>
         </div>
+    </div>
       </form>
     </section>
   );
